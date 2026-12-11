@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "A&M Industrial - Planilla Catorcenal",
+  "short_name": "A&M Planilla",
+  "description": "Control de asistencia, registro diario de horas y liquidación de planilla catorcenal para A&M Industrial.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/aistudio/image_9926d1a0.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/image_9926d1a0.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

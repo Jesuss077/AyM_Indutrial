@@ -1,0 +1,6 @@
+{
+  "name": "Creador de Aplicaciones Funcionales",
+  "description": "Guía y entorno interactivo para diseñar y construir aplicaciones web reales y funcionales paso a paso.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

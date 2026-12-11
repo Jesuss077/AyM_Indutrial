@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Capa de Animaciones Tipográficas, UI y Accesibilidad — A&M Industrial
+   Todas las animaciones operan sobre compositor GPU (transform / opacity).
+   ========================================================================== */
+
+@keyframes aymFlujoDegradado {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animacion-flujo-degradado {
+  background-image: linear-gradient(
+    110deg,
+    #ffffff 10%,
+    #34d399 35%,
+    #38bdf8 60%,
+    #818cf8 85%,
+    #ffffff 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: aymFlujoDegradado 6s ease-in-out infinite;
+}
+
+@keyframes aymMascaraAscenso {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animacion-mascara-ascenso-envoltura {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.animacion-mascara-ascenso {
+  display: inline-block;
+  animation: aymMascaraAscenso 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aymEnfoqueDesenfocado {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animacion-enfoque-suave {
+  animation: aymEnfoqueDesenfocado 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aymCascadaPalabra {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animacion-cascada-palabra {
+  display: inline-block;
+  animation: aymCascadaPalabra 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aymBarridoMarcador {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.animacion-resaltado-marcador {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.animacion-resaltado-marcador::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0;
+  height: 38%;
+  background: rgba(16, 185, 129, 0.28);
+  border-radius: 3px;
+  transform-origin: left center;
+  z-index: -1;
+  animation: aymBarridoMarcador 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+@keyframes aymExpansionEspaciado {
+  0% {
+    opacity: 0;
+    letter-spacing: -0.04em;
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.06em;
+  }
+}
+
+.animacion-expansion-espaciado {
+  animation: aymExpansionEspaciado 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aymImpulsoEscala {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animacion-impulso-escala {
+  animation: aymImpulsoEscala 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes aymParpadeoCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animacion-cursor-escritura {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: #34d399;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  animation: aymParpadeoCursor 0.9s step-end infinite;
+}
+
+@keyframes aymDesvanecidoFondo {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animacion-desvanecer-entrada {
+  animation: aymDesvanecidoFondo 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aymAperturaModal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animacion-modal-emergente {
+  animation: aymAperturaModal 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aymBloqueEscalonado {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animacion-escalon-1 {
+  animation: aymBloqueEscalonado 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.02s both;
+}
+
+.animacion-escalon-2 {
+  animation: aymBloqueEscalonado 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.07s both;
+}
+
+.animacion-escalon-3 {
+  animation: aymBloqueEscalonado 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@keyframes aymAcercamientoProfundidad {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animacion-acercamiento-lente {
+  animation: aymAcercamientoProfundidad 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aymCrecimientoBarraX {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.animacion-barra-crece-x {
+  transform-origin: left center;
+  animation: aymCrecimientoBarraX 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+@keyframes aymCrecimientoBarraY {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.animacion-barra-crece-y {
+  transform-origin: bottom center;
+  animation: aymCrecimientoBarraY 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aymPulsoCambioValor {
+  0% {
+    opacity: 0.68;
+    transform: scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animacion-cambio-valor {
+  animation: aymPulsoCambioValor 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aymElementoLista {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animacion-elemento-lista {
+  animation: aymElementoLista 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Paso vertical adaptable para el indicador en riel lateral (escritorio) */
+.pista-riel-navegacion {
+  --paso-riel: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
