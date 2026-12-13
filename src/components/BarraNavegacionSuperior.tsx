@@ -4,6 +4,7 @@ import { Empleado } from '../tipos';
 import { Menu, Smartphone, X } from 'lucide-react';
 import { ModalCompartirEnlace } from './ModalCompartirEnlace';
 import { ImagenAvatar } from './ImagenAvatar';
+import { BotonInstalarPwa } from './compartidos/BotonInstalarPwa';
 import { CURVA_EASING_SUAVE, PROPS_PULSO_TACTIL } from '../utils/configuracionMotion';
 
 interface PropiedadesBarraNavegacionSuperior {
@@ -102,8 +103,10 @@ export const BarraNavegacionSuperior: React.FC<PropiedadesBarraNavegacionSuperio
             </div>
           </div>
 
-          {/* Derecha: Botón de teléfono para compartir enlace (+ usuario en escritorio) */}
+          {/* Derecha: Botón instalar PWA + botón compartir enlace (+ usuario en escritorio) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <BotonInstalarPwa variante="encabezado" />
+
             <motion.button
               type="button"
               {...PROPS_PULSO_TACTIL}

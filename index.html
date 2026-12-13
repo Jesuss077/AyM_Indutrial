@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>A&M Industrial - Planilla Catorcenal</title>
     <meta name="description" content="Control de asistencia, registro diario de horas y liquidación de planilla catorcenal para A&M Industrial." />
     <meta property="og:title" content="A&M Industrial - Planilla Catorcenal" />
@@ -10,49 +10,22 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Control estricto de caché para evitar versiones antiguas en móviles -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- PWA & Mobile Web App Meta Tags -->
-    <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0f172a" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="A&M Planilla" />
-    <link rel="apple-touch-icon" href="/assets/aistudio/image_9926d1a0.png" />
-    <link rel="icon" type="image/png" href="/assets/aistudio/image_9926d1a0.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/icons/pwa-192x192.png" />
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      (function () {
-        try {
-          if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.getRegistrations().then(function (registros) {
-              registros.forEach(function (registro) {
-                registro.unregister();
-              });
-            });
-          }
-          if ('caches' in window) {
-            caches.keys().then(function (claves) {
-              claves.forEach(function (clave) {
-                caches.delete(clave);
-              });
-            });
-          }
-        } catch (_err) {}
-      })();
-    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

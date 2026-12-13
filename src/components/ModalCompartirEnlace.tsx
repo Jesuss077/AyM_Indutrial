@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, Copy, Globe, MessageCircle, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ModalAnimado } from './compartidos/ModalAnimado';
+import { BotonInstalarPwa } from './compartidos/BotonInstalarPwa';
 import { usarToast } from './compartidos/ProveedorToast';
 
 interface PropiedadesModalCompartirEnlace {
@@ -114,6 +115,8 @@ export const ModalCompartirEnlace: React.FC<PropiedadesModalCompartirEnlace> = (
             </div>
           </div>
         </div>
+
+        <BotonInstalarPwa variante="modal" />
 
         <motion.button
           type="button"

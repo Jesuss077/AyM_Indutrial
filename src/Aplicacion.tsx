@@ -37,6 +37,7 @@ import { ModalConfirmarSalida } from './components/ModalConfirmarSalida';
 import { ProveedorToast } from './components/compartidos/ProveedorToast';
 import { FondoAuraDinamico } from './components/compartidos/FondoAuraDinamico';
 import { PantallaCargaInicial } from './components/compartidos/ComponentesEstadoUX';
+import { AvisoActualizacionYConexionPwa } from './components/compartidos/AvisoActualizacionYConexionPwa';
 import {
   desplazarCatorcena,
   obtener14DiasDeCatorcena,
@@ -377,6 +378,7 @@ export default function Aplicacion() {
             />
           </div>
         )}
+        <AvisoActualizacionYConexionPwa />
       </ProveedorToast>
     </MotionConfig>
   );

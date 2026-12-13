@@ -5,6 +5,7 @@ import { ClipboardCheck, Crown, Eye, EyeOff, HardHat, Lock, LogIn, ShieldCheck }
 import { TextoMaquinaEscribir } from './compartidos/TextoAnimado';
 import { ModalRecuperacionJefe } from './ModalRecuperacionJefe';
 import { VentanaCargaValidacion } from './compartidos/VentanaCargaValidacion';
+import { BotonInstalarPwa } from './compartidos/BotonInstalarPwa';
 import {
   CURVA_EASING_SUAVE,
   PROPS_PULSO_TACTIL,
@@ -375,6 +376,8 @@ export const VistaInicioSesion: React.FC<PropiedadesVistaInicioSesion> = ({
             </AnimatePresence>
           </form>
         </motion.div>
+
+        <BotonInstalarPwa variante="login" />
       </div>
 
       {alRestablecerContrasenaJefe && (
