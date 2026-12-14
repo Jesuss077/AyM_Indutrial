@@ -27,7 +27,8 @@ import {
   obtenerMonedaAlmacenada,
   obtenerPlantasAlmacenadas,
   obtenerRegistrosDiariosAlmacenados,
-  obtenerUsuarioActivoAlmacenado
+  obtenerUsuarioActivoAlmacenado,
+  sincronizarSemillaDemoInicial
 } from './utils/almacenamiento';
 import { VistaInicioSesion } from './components/VistaInicioSesion';
 import { BarraNavegacionSuperior } from './components/BarraNavegacionSuperior';
@@ -72,6 +73,7 @@ export default function Aplicacion() {
   const [mostrarConfirmacionSalida, setMostrarConfirmacionSalida] = useState(false);
 
   useEffect(() => {
+    sincronizarSemillaDemoInicial();
     const empleadosCargados = obtenerEmpleadosAlmacenados();
     const registrosCargados = obtenerRegistrosDiariosAlmacenados();
     const mensajesCargados = obtenerMensajesAlmacenados();

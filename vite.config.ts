@@ -48,6 +48,8 @@ export default defineConfig(() => {
           'icons/pwa-512x512.png',
           'icons/pwa-maskable-512x512.png',
           'assets/aistudio/image_9926d1a0.png',
+          'assets/demo/*.jpg',
+          'assets/demo/*.svg',
         ],
         manifest: {
           id: '/',
@@ -87,6 +89,7 @@ export default defineConfig(() => {
             '**/*.{js,css,html,ico,svg,woff,woff2}',
             'icons/*.png',
             'assets/aistudio/image_9926d1a0.png',
+            'assets/demo/*.{jpg,svg}',
           ],
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [

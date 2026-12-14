@@ -18,6 +18,13 @@ import {
   calcularTarifaHoraDesdeDiario,
   FACTOR_HORA_EXTRA_NORMAL
 } from './calculosPlanilla';
+import {
+  construirAuditoriaDemo,
+  construirDescuentosDemo,
+  construirMensajesDemo,
+  construirRegistrosDemoCatorcenas,
+  VERSION_SEMILLA_DEMO
+} from './datosDemoIniciales';
 
 /**
  * @fileoverview Capa de persistencia local (`localStorage`) con semillas iniciales,
@@ -35,7 +42,8 @@ const CLAVES_ALMACENAMIENTO = {
   DESCUENTOS: 'aym_discounts_v1',
   FERIADOS_AUTORIZADOS: 'aym_feriados_autorizados_v1',
   PAGOS_EFECTIVO_PERIODO: 'aym_pagos_efectivo_v1',
-  PLANTAS: 'aym_plantas_v1'
+  PLANTAS: 'aym_plantas_v1',
+  SEMILLA_DEMO: 'aym_demo_seed_version_v1'
 };
 
 function escribirLocalStorageSeguro(clave: string, valor: string): void {
@@ -78,7 +86,7 @@ const FOTOS_PERFIL_BASE = [
   'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=120&h=120&fit=crop&crop=face'
 ];
 
-/** Nómina inicial predeterminada (Jefa General + 28 trabajadores operativos) */
+/** Nómina inicial predeterminada (Jefa General + Administrador demo + Trabajador demo + equipo operativo) */
 export const EMPLEADOS_INICIALES: Empleado[] = [
   {
     id: 'emp-anllisom',
@@ -94,6 +102,40 @@ export const EMPLEADOS_INICIALES: Empleado[] = [
     salarioBaseCatorcenal: 0,
     estaActivo: true,
     observaciones: 'Cuenta principal de Jefa General'
+  },
+  {
+    id: 'emp-fredy',
+    nombre: 'Fredy Morales',
+    usuario: 'fredy',
+    contrasena: '123',
+    rol: 'administrador',
+    fotoPerfil: FOTOS_PERFIL_BASE[6],
+    puesto: 'Encargado de Planta / Administrador',
+    telefono: '+502 4100-1001',
+    salarioMensual: 7200,
+    salarioDiario: 300,
+    tarifaPorHora: 37.5,
+    multiplicadorHoraExtra: 1.0,
+    salarioBaseCatorcenal: 3600,
+    estaActivo: true,
+    observaciones: 'Cuenta de prueba para rol Administrador'
+  },
+  {
+    id: 'emp-chino',
+    nombre: 'Carlos "Chino" Ramírez',
+    usuario: 'chino',
+    contrasena: '123',
+    rol: 'trabajador',
+    fotoPerfil: FOTOS_PERFIL_BASE[0],
+    puesto: 'Soldador y Montaje Industrial',
+    telefono: '+502 4100-2002',
+    salarioMensual: 6000,
+    salarioDiario: 250,
+    tarifaPorHora: 31.25,
+    multiplicadorHoraExtra: 1.0,
+    salarioBaseCatorcenal: 3000,
+    estaActivo: true,
+    observaciones: 'Cuenta de prueba para rol Trabajador'
   },
   {
     id: 'emp-1',
@@ -491,61 +533,22 @@ export const EMPLEADOS_INICIALES: Empleado[] = [
   }
 ];
 
-/** Registros diarios iniciales generados para mostrar actividad inmediata */
-export const REGISTROS_DIARIOS_INICIALES: RegistroDiario[] = [];
+function generarRegistrosInicialesDinamicos(): RegistroDiario[] {
+  return construirRegistrosDemoCatorcenas(EMPLEADOS_INICIALES, PLANTAS_INICIALES);
+}
 
-const FECHAS_MUESTRA_INICIAL = ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06'];
+function generarMensajesInicialesDinamicos(): ComunicadoAviso[] {
+  return construirMensajesDemo();
+}
 
-EMPLEADOS_INICIALES.filter((empleado) => empleado.rol === 'trabajador').forEach(
-  (empleado, indiceEmpleado) => {
-    FECHAS_MUESTRA_INICIAL.forEach((fechaIso, indiceFecha) => {
-      let horasExtra = 0;
-      if ((indiceEmpleado + indiceFecha) % 3 === 0) horasExtra = 2;
-      if ((indiceEmpleado + indiceFecha) % 5 === 0) horasExtra = 3;
-
-      REGISTROS_DIARIOS_INICIALES.push({
-        id: `log-${empleado.id}-${fechaIso}`,
-        idEmpleado: empleado.id,
-        fecha: fechaIso,
-        estado: 'laborado',
-        horasOrdinarias: 8,
-        horasExtra,
-        observaciones:
-          horasExtra > 0
-            ? `Turno ordinario + ${horasExtra}h extra de producción`
-            : 'Jornada normal de trabajo',
-        rolRegistrador: 'trabajador',
-        actualizadoEn: '2026-11-02T18:00:00Z'
-      });
-    });
-  }
-);
-
-/** Comunicados iniciales predeterminados */
-export const MENSAJES_INICIALES: ComunicadoAviso[] = [
-  {
-    id: 'msg-1',
-    titulo: '📢 Convocatoria: Reunión General de Inicio de Catorcena',
-    contenido:
-      'Todo el personal de A&M Industrial debe presentarse 15 minutos antes este viernes para revisión de equipo de seguridad y metas de la quincena.',
-    nombreRemitente: 'Anllisom',
-    rolRemitente: 'patron',
-    idsDestinatarios: 'todos',
-    fecha: '2026-11-02',
-    esUrgente: false
-  },
-  {
-    id: 'msg-2',
-    titulo: '⚠️ Turno Extra Autorizado para Soldadura',
-    contenido:
-      'Para Juan Carlos, Walter Antonio y Gustavo: Autorizadas 2 horas extra hoy para terminar el lote de estructuras.',
-    nombreRemitente: 'Anllisom',
-    rolRemitente: 'patron',
-    idsDestinatarios: ['emp-1', 'emp-13', 'emp-21'],
-    fecha: '2026-11-02',
-    esUrgente: true
-  }
-];
+/**
+ * Normaliza la nómina inicial garantizando salario diario y mensual coherentes en memoria.
+ */
+function obtenerEmpleadosInicialesNormalizados(): Empleado[] {
+  return EMPLEADOS_INICIALES.map((empleado) =>
+    migrarEmpleadoAlmacenado(empleado as unknown as Record<string, unknown>)
+  );
+}
 
 /**
  * Normaliza y migra un registro de colaborador heredado o actual al esquema español estricto.
@@ -739,35 +742,36 @@ function migrarRegistroDiarioAlmacenado(crudo: Record<string, unknown>): Registr
  * Garantiza existencia de la cuenta administrativa principal y consistencia salarial (/24 y /8).
  */
 export function obtenerEmpleadosAlmacenados(): Empleado[] {
+  const iniciales = obtenerEmpleadosInicialesNormalizados();
   let textoCrudo: string | null = null;
   try {
     textoCrudo = localStorage.getItem(CLAVES_ALMACENAMIENTO.EMPLEADOS);
   } catch {
-    return EMPLEADOS_INICIALES;
+    return iniciales;
   }
   if (!textoCrudo) {
-    escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.EMPLEADOS, JSON.stringify(EMPLEADOS_INICIALES));
-    return EMPLEADOS_INICIALES;
+    escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.EMPLEADOS, JSON.stringify(iniciales));
+    return iniciales;
   }
 
   try {
     const listaCruda = JSON.parse(textoCrudo) as Record<string, unknown>[];
     let empleadosMigrados = Array.isArray(listaCruda)
       ? listaCruda.map(migrarEmpleadoAlmacenado)
-      : [...EMPLEADOS_INICIALES];
+      : [...iniciales];
 
     const existeAnllisom = empleadosMigrados.some(
       (empleado) => empleado.usuario.toLowerCase() === 'anllisom'
     );
     if (!existeAnllisom) {
       empleadosMigrados = empleadosMigrados.filter((empleado) => empleado.rol !== 'patron');
-      empleadosMigrados.unshift(EMPLEADOS_INICIALES[0]);
+      empleadosMigrados.unshift(iniciales[0]);
     }
 
     escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.EMPLEADOS, JSON.stringify(empleadosMigrados));
     return empleadosMigrados;
   } catch {
-    return EMPLEADOS_INICIALES;
+    return iniciales;
   }
 }
 
@@ -786,21 +790,22 @@ export function obtenerRegistrosDiariosAlmacenados(): RegistroDiario[] {
   try {
     textoCrudo = localStorage.getItem(CLAVES_ALMACENAMIENTO.REGISTROS_DIARIOS);
   } catch {
-    return REGISTROS_DIARIOS_INICIALES;
+    return generarRegistrosInicialesDinamicos();
   }
   if (!textoCrudo) {
+    const iniciales = generarRegistrosInicialesDinamicos();
     escribirLocalStorageSeguro(
       CLAVES_ALMACENAMIENTO.REGISTROS_DIARIOS,
-      JSON.stringify(REGISTROS_DIARIOS_INICIALES)
+      JSON.stringify(iniciales)
     );
-    return REGISTROS_DIARIOS_INICIALES;
+    return iniciales;
   }
   try {
     const listaCruda = JSON.parse(textoCrudo) as Record<string, unknown>[];
-    if (!Array.isArray(listaCruda)) return REGISTROS_DIARIOS_INICIALES;
+    if (!Array.isArray(listaCruda)) return generarRegistrosInicialesDinamicos();
     return listaCruda.map(migrarRegistroDiarioAlmacenado);
   } catch {
-    return REGISTROS_DIARIOS_INICIALES;
+    return generarRegistrosInicialesDinamicos();
   }
 }
 
@@ -838,15 +843,16 @@ export function obtenerMensajesAlmacenados(): ComunicadoAviso[] {
   try {
     textoCrudo = localStorage.getItem(CLAVES_ALMACENAMIENTO.MENSAJES);
   } catch {
-    return MENSAJES_INICIALES;
+    return generarMensajesInicialesDinamicos();
   }
   if (!textoCrudo) {
-    escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.MENSAJES, JSON.stringify(MENSAJES_INICIALES));
-    return MENSAJES_INICIALES;
+    const iniciales = generarMensajesInicialesDinamicos();
+    escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.MENSAJES, JSON.stringify(iniciales));
+    return iniciales;
   }
   try {
     const listaCruda = JSON.parse(textoCrudo) as Record<string, unknown>[];
-    if (!Array.isArray(listaCruda)) return MENSAJES_INICIALES;
+    if (!Array.isArray(listaCruda)) return generarMensajesInicialesDinamicos();
     return listaCruda.map((crudo) => {
       const destino = crudo.idsDestinatarios ?? crudo.targetEmployeeIds;
       const destinoNormalizado: 'todos' | string[] =
@@ -872,7 +878,7 @@ export function obtenerMensajesAlmacenados(): ComunicadoAviso[] {
       };
     });
   } catch {
-    return MENSAJES_INICIALES;
+    return generarMensajesInicialesDinamicos();
   }
 }
 
@@ -1133,19 +1139,110 @@ export function guardarPlantasAlmacenadas(plantas: PlantaTrabajo[]): void {
 }
 
 /**
+ * Garantiza una única actualización automática en navegadores que ya habían abierto la app antes
+ * de incluir las cuentas demo (`chino`, `fredy`) y las dos catorcenas completas de ejemplo.
+ */
+export function sincronizarSemillaDemoInicial(): void {
+  let versionGuardada: string | null = null;
+  try {
+    versionGuardada = localStorage.getItem(CLAVES_ALMACENAMIENTO.SEMILLA_DEMO);
+  } catch {
+    return;
+  }
+  if (versionGuardada === VERSION_SEMILLA_DEMO) {
+    return;
+  }
+
+  const plantasActuales = obtenerPlantasAlmacenadas();
+  const inicialesNormalizados = obtenerEmpleadosInicialesNormalizados();
+  const empleadosActuales = obtenerEmpleadosAlmacenados();
+
+  const empleadosCombinados = [...empleadosActuales];
+  for (const cuentaDemo of inicialesNormalizados) {
+    const yaExiste = empleadosCombinados.some(
+      (item) => item.usuario.toLowerCase() === cuentaDemo.usuario.toLowerCase()
+    );
+    if (!yaExiste) {
+      const indiceInsercion = Math.min(1, empleadosCombinados.length);
+      empleadosCombinados.splice(indiceInsercion, 0, cuentaDemo);
+    }
+  }
+  guardarEmpleadosAlmacenados(empleadosCombinados);
+
+  const registrosExistentes = obtenerRegistrosDiariosAlmacenados();
+  const soloSemillaHeredada =
+    registrosExistentes.length === 0 ||
+    registrosExistentes.every(
+      (item) =>
+        item.id.startsWith('log-') ||
+        item.id.startsWith('auto-desc-') ||
+        item.id.startsWith('demo-')
+    );
+
+  const registrosDemo = construirRegistrosDemoCatorcenas(empleadosCombinados, plantasActuales);
+  if (soloSemillaHeredada) {
+    guardarRegistrosDiariosAlmacenados(registrosDemo);
+  } else {
+    const llavesExistentes = new Set(
+      registrosExistentes.map((item) => `${item.idEmpleado}::${item.fecha}`)
+    );
+    const faltantes = registrosDemo.filter(
+      (item) => !llavesExistentes.has(`${item.idEmpleado}::${item.fecha}`)
+    );
+    if (faltantes.length > 0) {
+      guardarRegistrosDiariosAlmacenados([...registrosExistentes, ...faltantes]);
+    }
+  }
+
+  const mensajesActuales = obtenerMensajesAlmacenados();
+  const mensajesHeredados =
+    mensajesActuales.length === 0 ||
+    mensajesActuales.every((m) => m.id === 'msg-1' || m.id === 'msg-2' || m.id.startsWith('demo-'));
+  if (mensajesHeredados) {
+    guardarMensajesAlmacenados(construirMensajesDemo());
+  }
+
+  const descuentosActuales = obtenerDescuentosAlmacenados();
+  if (descuentosActuales.length === 0) {
+    guardarDescuentosAlmacenados(construirDescuentosDemo());
+  }
+
+  const auditoriaActual = obtenerBitacoraAuditoriaAlmacenada();
+  if (auditoriaActual.length === 0) {
+    guardarBitacoraAuditoriaAlmacenada(construirAuditoriaDemo());
+  }
+
+  escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.SEMILLA_DEMO, VERSION_SEMILLA_DEMO);
+}
+
+/**
  * Restablece todos los conjuntos de datos locales a sus valores iniciales de fábrica.
  */
 export function restablecerTodosLosDatosPorDefecto(): void {
-  escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.EMPLEADOS, JSON.stringify(EMPLEADOS_INICIALES));
+  const empleadosNormalizados = obtenerEmpleadosInicialesNormalizados();
+  escribirLocalStorageSeguro(
+    CLAVES_ALMACENAMIENTO.EMPLEADOS,
+    JSON.stringify(empleadosNormalizados)
+  );
+  escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.PLANTAS, JSON.stringify(PLANTAS_INICIALES));
   escribirLocalStorageSeguro(
     CLAVES_ALMACENAMIENTO.REGISTROS_DIARIOS,
-    JSON.stringify(REGISTROS_DIARIOS_INICIALES)
+    JSON.stringify(construirRegistrosDemoCatorcenas(empleadosNormalizados, PLANTAS_INICIALES))
   );
-  escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.MENSAJES, JSON.stringify(MENSAJES_INICIALES));
+  escribirLocalStorageSeguro(
+    CLAVES_ALMACENAMIENTO.MENSAJES,
+    JSON.stringify(construirMensajesDemo())
+  );
   escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.MONEDA, 'Q');
-  escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.BITACORA_AUDITORIA, JSON.stringify([]));
-  escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.DESCUENTOS, JSON.stringify([]));
+  escribirLocalStorageSeguro(
+    CLAVES_ALMACENAMIENTO.BITACORA_AUDITORIA,
+    JSON.stringify(construirAuditoriaDemo())
+  );
+  escribirLocalStorageSeguro(
+    CLAVES_ALMACENAMIENTO.DESCUENTOS,
+    JSON.stringify(construirDescuentosDemo())
+  );
   escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.FERIADOS_AUTORIZADOS, JSON.stringify([]));
   escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.PAGOS_EFECTIVO_PERIODO, JSON.stringify({}));
-  escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.PLANTAS, JSON.stringify(PLANTAS_INICIALES));
+  escribirLocalStorageSeguro(CLAVES_ALMACENAMIENTO.SEMILLA_DEMO, VERSION_SEMILLA_DEMO);
 }

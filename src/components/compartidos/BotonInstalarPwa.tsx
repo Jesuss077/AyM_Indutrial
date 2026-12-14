@@ -139,15 +139,15 @@ export const BotonInstalarPwa: React.FC<PropiedadesBotonInstalarPwa> = ({
               <li className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
                 <Share className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
                 <span>
-                  1. Abre este enlace en <strong>Safari</strong> y toca el botón{' '}
-                  <strong>Compartir</strong> en la barra inferior.
+                  1. En <strong>Safari</strong> o <strong>Chrome</strong> de iPhone, toca el botón{' '}
+                  <strong>Compartir</strong> (o el menú <strong>•••</strong> abajo a la derecha).
                 </span>
               </li>
               <li className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
                 <PlusSquare className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  2. Desliza y elige <strong>Agregar a inicio</strong> (o{' '}
-                  <em>Añadir a pantalla de inicio</em>), luego confirma con{' '}
+                  2. Elige <strong>Agregar a inicio</strong> (o{' '}
+                  <em>Añadir a pantalla de inicio</em>) y confirma con{' '}
                   <strong>Agregar</strong>.
                 </span>
               </li>

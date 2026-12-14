@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="720" fill="url(#bg1)"/>
+  <g opacity="0.14" stroke="#38bdf8" stroke-width="1">
+    <path d="M0 120 H960 M0 240 H960 M0 360 H960 M0 480 H960 M0 600 H960"/>
+    <path d="M120 0 V720 M240 0 V720 M360 0 V720 M480 0 V720 M600 0 V720 M720 0 V720 M840 0 V720"/>
+  </g>
+  <rect x="64" y="64" width="832" height="592" rx="28" fill="#0f172a" fill-opacity="0.72" stroke="url(#accent1)" stroke-width="4"/>
+  <rect x="108" y="108" width="250" height="44" rx="22" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="2"/>
+  <text x="233" y="137" text-anchor="middle" fill="#6ee7b7" font-family="Arial, sans-serif" font-size="20" font-weight="bold">CONTROL DE CALIDAD</text>
+  <rect x="640" y="108" width="212" height="44" rx="22" fill="#f59e0b" fill-opacity="0.2" stroke="#fbbf24" stroke-width="2"/>
+  <text x="746" y="137" text-anchor="middle" fill="#fde68a" font-family="Arial, sans-serif" font-size="20" font-weight="bold">A&amp;M INDUSTRIAL</text>
+
+  <!-- Colorful isometric truss & pipe schematic -->
+  <g transform="translate(130,200)">
+    <rect x="0" y="210" width="700" height="34" rx="8" fill="url(#beam)"/>
+    <rect x="0" y="20" width="700" height="28" rx="8" fill="#0284c7"/>
+    <g stroke="#38bdf8" stroke-width="10" stroke-linecap="round">
+      <line x1="40" y1="48" x2="40" y2="210"/>
+      <line x1="175" y1="48" x2="175" y2="210"/>
+      <line x1="350" y1="48" x2="350" y2="210"/>
+      <line x1="525" y1="48" x2="525" y2="210"/>
+      <line x1="660" y1="48" x2="660" y2="210"/>
+      <line x1="40" y1="210" x2="175" y2="48" stroke="#f43f5e"/>
+      <line x1="175" y1="210" x2="350" y2="48" stroke="#10b981"/>
+      <line x1="350" y1="48" x2="525" y2="210" stroke="#10b981"/>
+      <line x1="525" y1="48" x2="660" y2="210" stroke="#f43f5e"/>
+    </g>
+    <circle cx="175" cy="48" r="14" fill="#fbbf24"/>
+    <circle cx="350" cy="48" r="14" fill="#34d399"/>
+    <circle cx="525" cy="48" r="14" fill="#fbbf24"/>
+    <circle cx="175" cy="210" r="14" fill="#38bdf8"/>
+    <circle cx="350" cy="210" r="14" fill="#34d399"/>
+    <circle cx="525" cy="210" r="14" fill="#38bdf8"/>
+  </g>
+
+  <!-- Bottom color status bars -->
+  <g transform="translate(110,490)">
+    <rect x="0" y="0" width="220" height="110" rx="18" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+    <text x="24" y="42" fill="#a7f3d0" font-family="Arial, sans-serif" font-size="18" font-weight="bold">SOLDADURA MIG</text>
+    <text x="24" y="82" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="bold">100% OK</text>
+
+    <rect x="260" y="0" width="220" height="110" rx="18" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+    <text x="284" y="42" fill="#bae6fd" font-family="Arial, sans-serif" font-size="18" font-weight="bold">ALINEACIÓN</text>
+    <text x="284" y="82" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="bold">± 0.5 mm</text>
+
+    <rect x="520" y="0" width="220" height="110" rx="18" fill="#78350f" stroke="#f59e0b" stroke-width="2"/>
+    <text x="544" y="42" fill="#fde68a" font-family="Arial, sans-serif" font-size="18" font-weight="bold">RECUBRIMIENTO</text>
+    <text x="544" y="82" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="bold">APROBADO</text>
+  </g>
+</svg>
