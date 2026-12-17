@@ -2,7 +2,7 @@ import {
   obtenerProveedorCorreoActivo,
   type RespuestaHttpVercel,
   type SolicitudHttpVercel
-} from '../_lib/correoOtp';
+} from '../../backend/servicios/correoOtp';
 
 export default function handler(
   req: SolicitudHttpVercel,

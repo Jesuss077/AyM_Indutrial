@@ -3,7 +3,7 @@ import {
   procesarEnvioCodigoOtp,
   type RespuestaHttpVercel,
   type SolicitudHttpVercel
-} from '../_lib/correoOtp';
+} from '../../backend/servicios/correoOtp';
 
 export default async function handler(
   req: SolicitudHttpVercel,

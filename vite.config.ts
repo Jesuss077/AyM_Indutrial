@@ -27,8 +27,8 @@ function pluginDesarrolloSinCache(): Plugin {
     },
     transformIndexHtml(html) {
       return html.replace(
-        '/src/main.tsx',
-        `/src/main.tsx?v=${marcaInicioServidor}`
+        '/frontend/main.tsx',
+        `/frontend/main.tsx?v=${marcaInicioServidor}`
       );
     },
   };
@@ -131,8 +131,11 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
+    },
+    build: {
+      chunkSizeWarningLimit: 1500,
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
