@@ -3,7 +3,7 @@ import nodemailer from 'nodemailer';
 import {
   leerEntornoServidor,
   obtenerProveedorCorreoActivo
-} from '../config/entorno';
+} from '../config/entorno.ts';
 
 export { obtenerProveedorCorreoActivo };
 

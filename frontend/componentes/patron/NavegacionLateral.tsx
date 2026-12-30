@@ -205,17 +205,18 @@ export const NavegacionLateral: React.FC<PropiedadesNavegacionLateral> = ({
       {/* Riel vertical en tablet y escritorio */}
       <aside
         aria-label="Menú vertical rápido"
-        className="hidden sm:flex pista-riel-navegacion relative w-14 self-stretch mb-3 shrink-0 superficie-cristal border-r border-b border-white/12 rounded-br-2xl flex-col items-center py-2.5 px-1.5 gap-2 select-none shadow-lg"
+        className="hidden sm:flex pista-riel-navegacion relative w-14 lg:w-[70px] self-stretch mb-3 shrink-0 superficie-cristal border-r border-b border-white/12 rounded-br-2xl flex-col items-center py-2.5 lg:py-3 px-1.5 lg:px-2 select-none shadow-lg"
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0.5 top-2.5 w-1 h-10 flex items-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ transform: `translate3d(0, calc(${indiceActivo} * var(--paso-riel)), 0)` }}
-        >
+        <div className="relative w-full flex flex-col items-center gap-2 lg:gap-2.5">
           <span
-            className={`w-1 h-5 rounded-full transition-colors duration-300 ${COLOR_INDICADOR_RIEL[seccionActiva]}`}
-          />
-        </span>
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-1 lg:-left-1.5 top-0 w-1 h-10 lg:h-[50px] flex items-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ transform: `translate3d(0, calc(${indiceActivo} * var(--paso-riel)), 0)` }}
+          >
+            <span
+              className={`w-1 h-5 lg:h-6 rounded-full transition-colors duration-300 ${COLOR_INDICADOR_RIEL[seccionActiva]}`}
+            />
+          </span>
 
         {ELEMENTOS_MENU_PATRON.map((elemento) => {
           const IconoModulo = elemento.Icono;
@@ -229,21 +230,22 @@ export const NavegacionLateral: React.FC<PropiedadesNavegacionLateral> = ({
               title={elemento.etiqueta}
               aria-label={elemento.etiqueta}
               aria-current={estaActivo ? 'page' : undefined}
-              className={`relative w-10 h-10 rounded-xl border flex items-center justify-center transition-colors duration-200 cursor-pointer ${
+              className={`relative w-10 h-10 lg:w-[50px] lg:h-[50px] rounded-xl lg:rounded-2xl border flex items-center justify-center transition-colors duration-200 cursor-pointer ${
                 estaActivo
                   ? elemento.clasesRielActivo
                   : `bg-white/[0.05] border-white/10 ${elemento.colorInactivo} hover:border-white/25`
               }`}
             >
-              <IconoModulo className="w-4 h-4" />
+              <IconoModulo className="w-4 h-4 lg:w-5 lg:h-5" />
               {elemento.id === 'mensajes' && cantidadMensajes > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[15px] h-3.5 px-1 rounded-full bg-violet-500 text-white text-[9px] font-bold flex items-center justify-center tabular-nums shadow-[0_0_8px_rgba(139,92,246,0.8)]">
+                <span className="absolute -top-1 -right-1 min-w-[15px] lg:min-w-[18px] h-3.5 lg:h-[18px] px-1 rounded-full bg-violet-500 text-white text-[9px] lg:text-[10px] font-bold flex items-center justify-center tabular-nums shadow-[0_0_8px_rgba(139,92,246,0.8)]">
                   {cantidadMensajes}
                 </span>
               )}
             </motion.button>
           );
         })}
+        </div>
       </aside>
 
       {/* Barra inferior ergonómica Mobile First (< 640px, altura compacta en zona del pulgar) */}
@@ -412,7 +414,7 @@ export const NavegacionLateral: React.FC<PropiedadesNavegacionLateral> = ({
                       alCerrarCajon();
                       alAbrirGestionPlantas();
                     }}
-                    className="w-full min-h-[44px] px-2.5 py-2 rounded-xl border border-teal-500/50 bg-teal-950/50 hover:bg-teal-900/55 hover:border-teal-400/80 text-slate-100 flex items-center justify-between text-left transition-colors cursor-pointer"
+                    className="w-full min-h-[44px] px-2.5 py-2 rounded-xl border border-teal-400/65 bg-teal-500/20 hover:bg-teal-500/30 hover:border-teal-300 text-slate-100 flex items-center justify-between text-left transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 border border-teal-300/75 text-white flex items-center justify-center shrink-0 shadow-[0_3px_10px_-3px_rgba(20,184,166,0.65)]">
@@ -448,7 +450,7 @@ export const NavegacionLateral: React.FC<PropiedadesNavegacionLateral> = ({
                         alCerrarCajon();
                         alAbrirSeguridadJefe();
                       }}
-                      className="w-full min-h-[44px] mt-1.5 px-2.5 py-2 rounded-xl border border-blue-500/45 bg-blue-950/45 hover:bg-blue-900/55 hover:border-blue-400/80 text-slate-100 flex items-center justify-between text-left transition-colors cursor-pointer"
+                      className="w-full min-h-[44px] mt-1.5 px-2.5 py-2 rounded-xl border border-blue-400/65 bg-blue-500/20 hover:bg-blue-500/30 hover:border-blue-300 text-slate-100 flex items-center justify-between text-left transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 border border-blue-400/75 text-white flex items-center justify-center shrink-0 shadow-[0_3px_10px_-3px_rgba(59,130,246,0.65)]">

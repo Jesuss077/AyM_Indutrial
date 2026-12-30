@@ -383,7 +383,7 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
         </div>
 
         {ocultarMontos ? (
-          <div className="bg-gradient-to-r from-teal-700/85 via-emerald-700/75 to-cyan-700/80 border border-teal-300/65 rounded-xl px-3.5 py-3 flex items-center justify-between gap-3 shadow-[0_12px_28px_-8px_rgba(20,184,166,0.5)]">
+          <div className="bg-gradient-to-r from-[#00b894]/90 via-[#10d98b]/85 to-[#06b6d4]/90 border border-emerald-200/75 rounded-xl px-3.5 py-3 flex items-center justify-between gap-3 shadow-[0_10px_24px_-8px_rgba(16,185,129,0.4)]">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 rounded-lg bg-white/20 border border-white/35 flex items-center justify-center text-white shrink-0">
                 <Clock className="w-4 h-4" />
@@ -408,7 +408,7 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
             </div>
           </div>
         ) : (
-          <div className="tarjeta-cristal-hero border border-emerald-300/65 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+          <div className="tarjeta-cristal-hero border border-emerald-100/85 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-lg bg-white/20 border border-white/35 flex items-center justify-center text-white shrink-0 shadow-inner">
                 <Banknote className="w-5 h-5" />
@@ -548,9 +548,9 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
                       {registro?.planta ? (
                         <span
                           title={registro.planta}
-                          className="inline-block max-w-full truncate px-1 py-0.5 rounded-md bg-teal-500/15 border border-teal-500/40 text-teal-200 text-[8.5px] sm:text-[9px] font-bold align-middle"
+                          className="inline-flex items-center justify-center w-full max-w-[78px] sm:max-w-[96px] h-[20px] px-1 rounded-md bg-teal-500/15 border border-teal-500/40 text-teal-200 text-[8.5px] sm:text-[9px] font-bold align-middle"
                         >
-                          {registro.planta}
+                          <span className="truncate">{registro.planta}</span>
                         </span>
                       ) : (
                         <span className="text-slate-600 text-[10px]">-</span>
@@ -559,7 +559,7 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
                     <td className="py-2 px-0.5 text-center">
                       {registro ? (
                         registro.estado === 'laborado' ? (
-                          <span className="inline-flex items-center justify-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-[9px] font-bold shadow-[0_0_8px_-3px_rgba(16,185,129,0.75)] whitespace-nowrap">
+                          <span className="inline-flex items-center justify-center gap-0.5 w-full max-w-[74px] sm:max-w-[82px] h-[20px] px-1 rounded-md bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 text-[8.5px] sm:text-[9px] font-bold shadow-[0_0_8px_-3px_rgba(16,185,129,0.75)] whitespace-nowrap align-middle">
                             <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400 shrink-0" />
                             <span>
                               {ganancia.diasPagados !== 1 && ganancia.diasPagados > 0
@@ -568,17 +568,17 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
                             </span>
                           </span>
                         ) : registro.estado === 'descanso' ? (
-                          <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded-md bg-red-500/20 border border-red-400/65 text-red-300 text-[8.5px] sm:text-[9px] font-bold shadow-[0_0_8px_-3px_rgba(239,68,68,0.7)] whitespace-nowrap">
+                          <span className="inline-flex items-center justify-center w-full max-w-[74px] sm:max-w-[82px] h-[20px] px-1 rounded-md bg-red-500/20 border border-red-400/65 text-red-300 text-[8.5px] sm:text-[9px] font-bold shadow-[0_0_8px_-3px_rgba(239,68,68,0.7)] whitespace-nowrap align-middle">
                             Descanso
                           </span>
                         ) : (
-                          <span className="inline-flex items-center justify-center gap-0.5 px-1.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[9px] font-bold whitespace-nowrap">
+                          <span className="inline-flex items-center justify-center gap-0.5 w-full max-w-[74px] sm:max-w-[82px] h-[20px] px-1 rounded-md bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[8.5px] sm:text-[9px] font-bold whitespace-nowrap align-middle">
                             <Clock className="w-2.5 h-2.5 text-amber-400 shrink-0" />
                             <span>Perm.</span>
                           </span>
                         )
                       ) : fechaIso < fechaHoyIso ? (
-                        <span className="inline-flex items-center justify-center px-1.5 py-0.5 rounded-md bg-red-500/20 border border-red-400/65 text-red-300 text-[8.5px] sm:text-[9px] font-bold shadow-[0_0_8px_-3px_rgba(239,68,68,0.7)] whitespace-nowrap">
+                        <span className="inline-flex items-center justify-center w-full max-w-[74px] sm:max-w-[82px] h-[20px] px-1 rounded-md bg-red-500/20 border border-red-400/65 text-red-300 text-[8.5px] sm:text-[9px] font-bold shadow-[0_0_8px_-3px_rgba(239,68,68,0.7)] whitespace-nowrap align-middle">
                           Descanso
                         </span>
                       ) : (
@@ -591,11 +591,11 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
                       }`}
                     >
                       {horasExtra > 0 ? (
-                        <span className="inline-block px-1 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 font-bold text-amber-300 text-[9px] sm:text-[10px] whitespace-nowrap">
+                        <span className="inline-flex items-center justify-center w-[34px] h-[20px] rounded bg-amber-500/15 border border-amber-400/40 font-bold text-amber-300 text-[9px] sm:text-[10px] whitespace-nowrap align-middle">
                           +{horasExtra}h
                         </span>
                       ) : (
-                        <span className="inline-block text-center text-slate-600 font-semibold text-[9px] sm:text-[10px]">
+                        <span className="inline-flex items-center justify-center w-[34px] h-[20px] text-slate-600 font-semibold text-[9px] sm:text-[10px] align-middle">
                           0h
                         </span>
                       )}
@@ -820,7 +820,7 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
                       }}
                       className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                         panelPlantaAbierto
-                          ? 'bg-teal-900/60 border-teal-400 text-white shadow-[0_0_12px_-3px_rgba(20,184,166,0.5)]'
+                          ? 'bg-teal-500/30 border-teal-300 text-white'
                           : jornadaEnEdicion.planta
                             ? 'bg-slate-950 border-teal-500/45 text-white hover:border-teal-400'
                             : 'bg-slate-950 border-slate-700 text-slate-300 hover:border-teal-500/50'
@@ -928,7 +928,7 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
                         }}
                         className={`p-2.5 rounded-xl border text-left flex items-center justify-between gap-1.5 transition-colors cursor-pointer ${
                           panelHorarioAbierto === 'entrada'
-                            ? 'bg-sky-900/70 border-sky-400 text-white shadow-[0_0_12px_-3px_rgba(56,189,248,0.5)]'
+                            ? 'bg-sky-500/30 border-sky-300 text-white'
                             : 'bg-slate-950 border-sky-500/45 text-white hover:border-sky-400'
                         }`}
                       >
@@ -958,7 +958,7 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
                         }}
                         className={`p-2.5 rounded-xl border text-left flex items-center justify-between gap-1.5 transition-colors cursor-pointer ${
                           panelHorarioAbierto === 'salida'
-                            ? 'bg-emerald-900/70 border-emerald-400 text-white shadow-[0_0_12px_-3px_rgba(16,185,129,0.5)]'
+                            ? 'bg-emerald-500/30 border-emerald-300 text-white'
                             : 'bg-slate-950 border-amber-500/45 text-amber-200 hover:border-amber-400'
                         }`}
                       >
@@ -1081,8 +1081,8 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
                     <div
                       className={`p-2.5 rounded-xl border ${
                         desgloseEdicionTurno.esRangoValido
-                          ? 'bg-gradient-to-br from-emerald-950/50 via-slate-950 to-sky-950/35 border-emerald-500/45'
-                          : 'bg-red-950/70 border-red-500/60 text-red-200'
+                          ? 'bg-gradient-to-br from-emerald-500/22 via-slate-900/80 to-sky-500/22 border-emerald-400/65'
+                          : 'bg-red-500/25 border-red-400/75 text-red-100'
                       }`}
                     >
                       {desgloseEdicionTurno.esRangoValido ? (
@@ -1180,7 +1180,7 @@ export const VistaDetalleTrabajador: React.FC<PropiedadesVistaDetalleTrabajador>
                 <motion.button
                   type="submit"
                   {...PROPS_PULSO_TACTIL}
-                  className="min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black shadow-[0_6px_16px_-4px_rgba(16,185,129,0.65)] cursor-pointer transition-all"
+                  className="min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#00c47c] via-[#10d98b] to-[#00b894] hover:from-[#10e093] hover:via-[#34e39e] hover:to-[#00c8a3] text-white font-black shadow-[0_6px_16px_-4px_rgba(16,185,129,0.5)] cursor-pointer transition-all"
                 >
                   Guardar
                 </motion.button>

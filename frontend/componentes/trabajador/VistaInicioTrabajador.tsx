@@ -213,11 +213,11 @@ export const VistaInicioTrabajador: React.FC<PropiedadesVistaInicioTrabajador> =
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: 0.06, ease: CURVA_EASING_SUAVE }}
-        className="shrink-0 rounded-2xl px-4 py-4 sm:py-5 tarjeta-cristal-hero border border-emerald-300/65 flex items-center justify-between gap-3"
+        className="shrink-0 rounded-2xl px-4 py-4 sm:py-5 tarjeta-cristal-hero border border-emerald-100/85 flex items-center justify-between gap-3"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/20 border border-white/35 flex items-center justify-center text-white shrink-0 shadow-inner">
-            <Wallet className="w-5 h-5 sm:w-6 sm:h-6" />
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/25 border border-white/50 flex items-center justify-center text-white shrink-0 shadow-inner">
+            <Wallet className="w-5 h-5 sm:w-6 sm:h-6 drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]" />
           </div>
           <div className="min-w-0">
             <span className="text-sm sm:text-base font-black uppercase tracking-tight text-white block leading-tight">
@@ -226,7 +226,7 @@ export const VistaInicioTrabajador: React.FC<PropiedadesVistaInicioTrabajador> =
           </div>
         </div>
 
-        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums whitespace-nowrap shrink-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
+        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums whitespace-nowrap shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
           <TextoConteoMoneda
             monto={netoEstimadoPeriodo}
             moneda={moneda}

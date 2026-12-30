@@ -3,7 +3,7 @@ import {
   obtenerProveedorCorreoActivo,
   procesarEnvioCodigoOtp,
   procesarVerificacionCodigoOtp
-} from '../servicios/correoOtp';
+} from '../servicios/correoOtp.ts';
 
 export function crearRouterJefeOtp(): Router {
   const router = Router();

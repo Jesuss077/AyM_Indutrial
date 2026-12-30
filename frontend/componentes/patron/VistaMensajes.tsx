@@ -214,7 +214,7 @@ export const VistaMensajes: React.FC<PropiedadesVistaMensajes> = ({
                   }}
                   className={`shrink-0 h-[calc((100%-16px)/3)] min-h-[120px] p-2.5 sm:p-3 rounded-xl border flex flex-col justify-between text-xs cursor-pointer transition-colors ${
                     aviso.esUrgente
-                      ? 'bg-red-950/50 border-red-500/60 [@media(hover:hover)]:hover:border-red-400'
+                      ? 'bg-red-500/22 border-red-400/75 [@media(hover:hover)]:hover:border-red-300'
                       : 'bg-white/[0.04] border-white/[0.1] [@media(hover:hover)]:hover:border-violet-400/70'
                   }`}
                 >
@@ -586,7 +586,7 @@ export const VistaMensajes: React.FC<PropiedadesVistaMensajes> = ({
           <label
             className={`flex items-center gap-2 text-xs p-2.5 rounded-xl border transition-colors cursor-pointer ${
               esAvisoUrgente
-                ? 'bg-red-950/50 border-red-500/60 text-red-200 font-bold'
+                ? 'bg-red-500/25 border-red-400/80 text-red-100 font-bold'
                 : 'bg-slate-950 border-red-500/25 text-slate-300 hover:border-red-500/45'
             }`}
           >

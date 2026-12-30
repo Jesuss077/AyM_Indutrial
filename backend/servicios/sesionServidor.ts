@@ -4,7 +4,7 @@
  * El secreto se lee desde variables de entorno o usa una clave aleatoria efímera en memoria.
  */
 
-import { leerEntornoServidor, type MapaEntorno } from '../config/entorno';
+import { leerEntornoServidor, type MapaEntorno } from '../config/entorno.ts';
 
 export type RolSesion = 'patron' | 'administrador' | 'trabajador';
 

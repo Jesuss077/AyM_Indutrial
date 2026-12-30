@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ImagenReporteDiario, RegistroDiario } from '../../tipos';
 import { obtenerDataUrlImagenReporte } from '../../servicios/almacenamientoMultimedia';
 import { cargarBlobUrlFotoPrivada } from '../../servicios/clienteApi';
+import { ImagenReportePrivada } from './ImagenReportePrivada';
 import { formatearFechaHumana } from '../../dominio/fechasCatorcena';
 import {
   calcularDesgloseTurno,
@@ -79,7 +80,6 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
 
   useEffect(() => {
     let componenteActivo = true;
-    let blobUrlCreada: string | null = null;
     setZoomAmpliado(false);
     if (indiceVisorAmpliado === null || !imagenes[indiceVisorAmpliado]) {
       setUrlAltaResolucion(null);
@@ -92,19 +92,15 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
     );
     setUrlAltaResolucion(
       esRutaPrivadaApi
-        ? imagenObjetivo.urlMiniatura
-        : imagenObjetivo.urlRespaldo || imagenObjetivo.urlMiniatura
+        ? imagenObjetivo.urlMiniatura || null
+        : imagenObjetivo.urlRespaldo || imagenObjetivo.urlMiniatura || null
     );
 
     if (esRutaPrivadaApi && imagenObjetivo.urlRespaldo) {
       void cargarBlobUrlFotoPrivada(imagenObjetivo.urlRespaldo).then((blobUrl) => {
-        if (!blobUrl) return;
-        if (!componenteActivo) {
-          URL.revokeObjectURL(blobUrl);
-          return;
+        if (componenteActivo && blobUrl) {
+          setUrlAltaResolucion(blobUrl);
         }
-        blobUrlCreada = blobUrl;
-        setUrlAltaResolucion(blobUrl);
       });
     }
 
@@ -116,9 +112,6 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
 
     return () => {
       componenteActivo = false;
-      if (blobUrlCreada) {
-        URL.revokeObjectURL(blobUrlCreada);
-      }
     };
   }, [indiceVisorAmpliado, imagenes]);
 
@@ -298,7 +291,7 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
                   className={`p-3 rounded-xl border flex items-center justify-between gap-2 ${
                     diasPagados > 0
                       ? 'bg-gradient-to-br from-emerald-600/30 to-teal-700/20 border-emerald-400/65 shadow-[0_0_16px_-6px_rgba(16,185,129,0.55)]'
-                      : 'bg-emerald-950/15 border-emerald-500/25'
+                      : 'bg-emerald-500/15 border-emerald-400/45'
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
@@ -330,7 +323,7 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
                   className={`p-3 rounded-xl border flex items-center justify-between gap-2 ${
                     horasExtra > 0
                       ? 'bg-gradient-to-br from-amber-500/30 to-orange-600/20 border-amber-400/70 shadow-[0_0_16px_-6px_rgba(245,158,11,0.55)]'
-                      : 'bg-amber-950/15 border-amber-500/30'
+                      : 'bg-amber-500/15 border-amber-400/45'
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">
@@ -361,7 +354,7 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
             {esFeriadoRegistro && (
               <motion.div
                 variants={VARIANTE_ITEM_STAGGER}
-                className="px-3 py-2 rounded-xl bg-gradient-to-r from-violet-950/65 to-indigo-950/45 border border-violet-400/60 flex items-center gap-2 text-[11px] text-violet-200 shadow-sm"
+                className="px-3 py-2 rounded-xl bg-gradient-to-r from-violet-500/25 to-indigo-500/22 border border-violet-400/70 flex items-center gap-2 text-[11px] text-violet-100 shadow-sm"
               >
                 <CalendarHeart className="w-4 h-4 text-violet-300 shrink-0" />
                 <span className="font-semibold truncate">{nombreFeriadoVisible}</span>
@@ -372,7 +365,7 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
             {segmentosReglas.length > 0 && (
               <motion.div
                 variants={VARIANTE_ITEM_STAGGER}
-                className="rounded-xl bg-sky-950/20 border border-sky-500/40 overflow-hidden"
+                className="rounded-xl bg-sky-500/15 border border-sky-400/55 overflow-hidden"
               >
                 <div className="px-3 py-2 bg-gradient-to-r from-sky-500/20 to-cyan-500/10 border-b border-sky-500/30 flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5 text-sky-300 shrink-0" />
@@ -434,7 +427,7 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
                 </span>
                 <span>Descripción del Trabajo Realizado</span>
               </h4>
-              <div className="p-3 rounded-xl bg-emerald-950/15 border border-emerald-500/35 text-xs leading-relaxed">
+              <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-xs leading-relaxed">
                 {descripcion ? (
                   <p className="text-slate-100 whitespace-pre-wrap break-words">{descripcion}</p>
                 ) : (
@@ -473,8 +466,8 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
                       className="group relative aspect-square rounded-xl overflow-hidden bg-slate-950 border border-sky-500/45 hover:border-sky-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-400"
                       title={`Ampliar foto ${indice + 1}`}
                     >
-                      <img
-                        src={imagen.urlMiniatura || imagen.urlRespaldo}
+                      <ImagenReportePrivada
+                        imagen={imagen}
                         alt={`Evidencia ${indice + 1} de ${nombreTrabajador}`}
                         className="w-full h-full object-cover transition-transform duration-300 [@media(hover:hover)]:group-hover:scale-105"
                       />
@@ -488,7 +481,7 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
                   ))}
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-sky-950/15 border border-dashed border-sky-500/35 text-center text-sky-200/55 text-xs">
+                <div className="p-4 rounded-xl bg-sky-500/15 border border-dashed border-sky-400/50 text-center text-sky-100/75 text-xs">
                   El trabajador no adjuntó fotografías en este día.
                 </div>
               )}
@@ -502,7 +495,7 @@ export const ModalDetalleReporte: React.FC<PropiedadesModalDetalleReporte> = ({
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 onClick={alEditarDia}
-                className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black inline-flex items-center gap-1.5 shadow-[0_6px_16px_-4px_rgba(245,158,11,0.65)] cursor-pointer transition-all"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#ea580c] via-[#f59e0b] to-[#d97706] hover:from-[#f97316] hover:to-[#f59e0b] text-white font-black inline-flex items-center gap-1.5 shadow-[0_6px_16px_-4px_rgba(245,158,11,0.5)] cursor-pointer transition-all"
               >
                 <Edit2 className="w-3.5 h-3.5" />
                 <span>Ajustar Horas / Nota</span>

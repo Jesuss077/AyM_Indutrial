@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Empleado } from '../tipos';
-import { Menu, Smartphone, X } from 'lucide-react';
+import { Menu, RefreshCw, Smartphone, X } from 'lucide-react';
 import { ModalCompartirEnlace } from './ModalCompartirEnlace';
 import { ImagenAvatar } from './ImagenAvatar';
 import { BotonInstalarPwa } from './compartidos/BotonInstalarPwa';
@@ -18,18 +18,24 @@ interface PropiedadesBarraNavegacionSuperior {
   alAlternarCajon?: () => void;
   /** Etiqueta de la sección activa mostrada debajo del título principal */
   etiquetaSeccion?: string;
+  /** Acción manual para sincronizar datos y buscar actualizaciones de la app */
+  alRecargar?: () => void;
+  /** Indica si la recarga/sincronización manual está en curso */
+  estaRecargando?: boolean;
 }
 
 /**
  * Barra superior única de navegación de A&M Industrial.
- * Mantiene una sola identidad de marca y el acceso rápido para compartir en teléfono.
+ * Mantiene una sola identidad de marca, recarga rápida y acceso para compartir en teléfono.
  */
 export const BarraNavegacionSuperior: React.FC<PropiedadesBarraNavegacionSuperior> = ({
   usuarioActual,
   mostrarBotonMenu = false,
   estaCajonAbierto = false,
   alAlternarCajon,
-  etiquetaSeccion
+  etiquetaSeccion,
+  alRecargar,
+  estaRecargando = false
 }) => {
   const [mostrarModalEnlace, setMostrarModalEnlace] = useState(false);
 
@@ -103,8 +109,25 @@ export const BarraNavegacionSuperior: React.FC<PropiedadesBarraNavegacionSuperio
             </div>
           </div>
 
-          {/* Derecha: Botón instalar PWA + botón compartir enlace (+ usuario en escritorio) */}
+          {/* Derecha: Botón recargar cambios + instalar PWA + compartir enlace (+ usuario en escritorio) */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {alRecargar && (
+              <motion.button
+                type="button"
+                {...PROPS_PULSO_TACTIL}
+                disabled={estaRecargando}
+                onClick={alRecargar}
+                aria-label="Actualizar y recargar cambios"
+                title="Actualizar datos y buscar nueva versión"
+                className="h-9 w-9 sm:w-auto sm:px-2.5 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-sky-300 hover:text-sky-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 disabled:opacity-60 disabled:cursor-wait"
+              >
+                <RefreshCw
+                  className={`w-4 h-4 shrink-0 ${estaRecargando ? 'animate-spin' : ''}`}
+                />
+                <span className="hidden sm:inline">Actualizar</span>
+              </motion.button>
+            )}
+
             <BotonInstalarPwa variante="encabezado" />
 
             <motion.button

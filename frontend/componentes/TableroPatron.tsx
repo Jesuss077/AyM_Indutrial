@@ -58,6 +58,7 @@ import {
 import { TEMA_POR_SECCION_PATRON } from './compartidos/FondoAuraDinamico';
 import { usarToast } from './compartidos/ProveedorToast';
 import { usarNavegacionRuedaPc } from '../hooks/usarNavegacionRuedaPc';
+import { usarDeslizamientoSeccionesMovil } from '../hooks/usarDeslizamientoSeccionesMovil';
 
 interface PropiedadesTableroPatron {
   /** Administrador autenticado */
@@ -74,10 +75,14 @@ interface PropiedadesTableroPatron {
   descuentos: DescuentoPlanilla[];
   /** Fechas ISO autorizadas como feriado por administración */
   fechasFeriadoAutorizadas: string[];
+  /** Pagos en efectivo sincronizados desde la nube */
+  pagosEfectivoNube?: Record<string, string[]>;
   /** Catálogo de plantas o lugares de trabajo */
   plantas: PlantaTrabajo[];
   /** Moneda configurada */
   moneda: MonedaPlanilla;
+  /** Indica si la sesión usa base de datos en la nube */
+  nubeActiva?: boolean;
   /** Actualiza el catálogo de colaboradores */
   alActualizarEmpleados: (empleados: Empleado[]) => void;
   /** Actualiza los registros diarios */
@@ -90,6 +95,8 @@ interface PropiedadesTableroPatron {
   alActualizarDescuentos: (descuentos: DescuentoPlanilla[]) => void;
   /** Actualiza las fechas autorizadas de feriado */
   alActualizarFeriadosAutorizados: (fechasIso: string[]) => void;
+  /** Sincroniza pagos en efectivo de un período en la nube */
+  alActualizarPagosEfectivoPeriodo?: (idPeriodo: string, idsEmpleados: string[]) => void;
   /** Actualiza el catálogo de plantas de trabajo */
   alActualizarPlantas: (plantas: PlantaTrabajo[]) => void;
   /** Estado abierto del cajón lateral deslizable */
@@ -137,14 +144,17 @@ export const TableroPatron: React.FC<PropiedadesTableroPatron> = ({
   registrosAuditoria,
   descuentos,
   fechasFeriadoAutorizadas,
+  pagosEfectivoNube,
   plantas,
   moneda,
+  nubeActiva = false,
   alActualizarEmpleados,
   alActualizarRegistros,
   alActualizarMensajes,
   alActualizarAuditoria,
   alActualizarDescuentos,
   alActualizarFeriadosAutorizados,
+  alActualizarPagosEfectivoPeriodo,
   alActualizarPlantas,
   estaCajonAbierto,
   alCerrarCajon,
@@ -165,7 +175,13 @@ export const TableroPatron: React.FC<PropiedadesTableroPatron> = ({
 
   const [pagosEfectivoPorPeriodo, setPagosEfectivoPorPeriodo] = useState<
     Record<string, string[]>
-  >(() => obtenerPagosEfectivoPorPeriodoAlmacenados());
+  >(() => pagosEfectivoNube ?? obtenerPagosEfectivoPorPeriodoAlmacenados());
+
+  useEffect(() => {
+    if (pagosEfectivoNube) {
+      setPagosEfectivoPorPeriodo(pagosEfectivoNube);
+    }
+  }, [pagosEfectivoNube]);
   const [mostrarModalPlantas, setMostrarModalPlantas] = useState(false);
   const [mostrarModalSeguridadJefe, setMostrarModalSeguridadJefe] = useState(false);
   const [seguridadJefeConfigurada, setSeguridadJefeConfigurada] = useState<boolean>(() =>
@@ -385,6 +401,19 @@ export const TableroPatron: React.FC<PropiedadesTableroPatron> = ({
       Boolean(fotoPreviaPerfil)
   });
 
+  usarDeslizamientoSeccionesMovil({
+    referenciaContenedor: referenciaRaizTablero,
+    ordenSecciones: ordenSeccionesPatron,
+    seccionActiva,
+    alCambiarSeccion: navegarASeccion,
+    deshabilitado:
+      estaCajonAbierto ||
+      Boolean(trabajadorSeleccionado) ||
+      mostrarModalPlantas ||
+      esModalSeguridadJefeAbierto ||
+      Boolean(fotoPreviaPerfil)
+  });
+
   const navegarATrabajador = useCallback((idTrabajador: string) => {
     setSeccionActiva('trabajadores');
     setIdTrabajadorSeleccionado(idTrabajador);
@@ -520,12 +549,14 @@ export const TableroPatron: React.FC<PropiedadesTableroPatron> = ({
     (idEmpleado: string) => {
       const actuales = pagosEfectivoPorPeriodo[periodo.id] || [];
       if (actuales.includes(idEmpleado)) return;
+      const nuevosIds = [...actuales, idEmpleado];
       const actualizado = {
         ...pagosEfectivoPorPeriodo,
-        [periodo.id]: [...actuales, idEmpleado]
+        [periodo.id]: nuevosIds
       };
       setPagosEfectivoPorPeriodo(actualizado);
       guardarPagosEfectivoPorPeriodoAlmacenados(actualizado);
+      alActualizarPagosEfectivoPeriodo?.(periodo.id, nuevosIds);
 
       const trabajador = soloTrabajadores.find((item) => item.id === idEmpleado);
       const resumenItem = resumenPagosTrabajadores.find(
@@ -552,6 +583,7 @@ export const TableroPatron: React.FC<PropiedadesTableroPatron> = ({
       soloTrabajadores,
       resumenPagosTrabajadores,
       moneda,
+      alActualizarPagosEfectivoPeriodo,
       agregarRegistroAuditoria,
       mostrarToast
     ]
@@ -561,12 +593,14 @@ export const TableroPatron: React.FC<PropiedadesTableroPatron> = ({
     (idEmpleado: string) => {
       const actuales = pagosEfectivoPorPeriodo[periodo.id] || [];
       if (!actuales.includes(idEmpleado)) return;
+      const nuevosIds = actuales.filter((id) => id !== idEmpleado);
       const actualizado = {
         ...pagosEfectivoPorPeriodo,
-        [periodo.id]: actuales.filter((id) => id !== idEmpleado)
+        [periodo.id]: nuevosIds
       };
       setPagosEfectivoPorPeriodo(actualizado);
       guardarPagosEfectivoPorPeriodoAlmacenados(actualizado);
+      alActualizarPagosEfectivoPeriodo?.(periodo.id, nuevosIds);
       const trabajador = soloTrabajadores.find((item) => item.id === idEmpleado);
       mostrarToast({
         tipo: 'info',
@@ -574,7 +608,13 @@ export const TableroPatron: React.FC<PropiedadesTableroPatron> = ({
         descripcion: trabajador?.nombre || 'Trabajador restaurado.'
       });
     },
-    [pagosEfectivoPorPeriodo, periodo.id, soloTrabajadores, mostrarToast]
+    [
+      pagosEfectivoPorPeriodo,
+      periodo.id,
+      alActualizarPagosEfectivoPeriodo,
+      soloTrabajadores,
+      mostrarToast
+    ]
   );
 
   const fechaHoyIso = obtenerFechaHoyIsoLocal();
@@ -1245,6 +1285,7 @@ export const TableroPatron: React.FC<PropiedadesTableroPatron> = ({
                   trabajadores={empleados}
                   idUsuarioActual={patronActual.id}
                   moneda={moneda}
+                  nubeActiva={nubeActiva}
                   alCrearTrabajador={alCrearTrabajador}
                   alActualizarTrabajador={alActualizarTrabajador}
                   alEliminarTrabajador={alEliminarTrabajador}

@@ -160,7 +160,7 @@ export const ModalGestionPlantas: React.FC<PropiedadesModalGestionPlantas> = ({
           <motion.button
             type="submit"
             {...PROPS_PULSO_TACTIL}
-            className="shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 border border-emerald-300/75 text-slate-950 text-xs font-black inline-flex items-center gap-1.5 shadow-[0_6px_16px_-4px_rgba(16,185,129,0.75)] cursor-pointer transition-all"
+            className="shrink-0 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#00c47c] via-[#10d98b] to-[#00b894] hover:from-[#10e093] hover:via-[#34e39e] hover:to-[#00c8a3] border border-emerald-300/70 text-white text-xs font-black inline-flex items-center gap-1.5 shadow-[0_6px_16px_-4px_rgba(16,185,129,0.5)] cursor-pointer transition-all"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Agregar</span>
@@ -219,7 +219,7 @@ export const ModalGestionPlantas: React.FC<PropiedadesModalGestionPlantas> = ({
                         onClick={() => guardarEdicion(planta.id)}
                         title="Guardar nombre"
                         aria-label={`Guardar nombre para ${planta.nombre}`}
-                        className="p-2 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 border border-emerald-300/80 shadow-[0_4px_12px_-3px_rgba(16,185,129,0.75)] cursor-pointer transition-all"
+                        className="p-2 rounded-lg bg-gradient-to-br from-[#00c47c] via-[#10d98b] to-[#00b894] hover:from-[#10e093] hover:via-[#34e39e] hover:to-[#00c8a3] text-white border border-emerald-300/70 shadow-[0_4px_12px_-3px_rgba(16,185,129,0.5)] cursor-pointer transition-all"
                       >
                         <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                       </button>

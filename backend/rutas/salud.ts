@@ -3,8 +3,8 @@ import {
   leerEntornoServidor,
   obtenerProveedorCorreoActivo,
   tieneSupabaseConfigurado
-} from '../config/entorno';
-import { verificarConexionSupabase } from '../servicios/repositorioSupabase';
+} from '../config/entorno.ts';
+import { verificarConexionSupabase } from '../servicios/repositorioSupabase.ts';
 
 export function crearRouterSalud(): Router {
   const router = Router();

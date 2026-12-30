@@ -1,3 +1,3 @@
-import { iniciarServidor } from './backend/servidor';
+import { iniciarServidor } from './backend/servidor.ts';
 
 void iniciarServidor();

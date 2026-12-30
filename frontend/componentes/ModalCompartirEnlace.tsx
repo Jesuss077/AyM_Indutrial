@@ -107,7 +107,7 @@ export const ModalCompartirEnlace: React.FC<PropiedadesModalCompartirEnlace> = (
                 href={enlaceWhatsApp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] py-1.5 px-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_4px_12px_-3px_rgba(16,185,129,0.65)] transition-all cursor-pointer"
+                className="min-h-[40px] py-1.5 px-2 rounded-xl bg-gradient-to-r from-[#00c47c] via-[#10d98b] to-[#00b894] hover:from-[#10e093] hover:via-[#34e39e] hover:to-[#00c8a3] text-white font-black text-[11px] flex items-center justify-center gap-1 shadow-[0_4px_12px_-3px_rgba(16,185,129,0.5)] transition-all cursor-pointer"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>

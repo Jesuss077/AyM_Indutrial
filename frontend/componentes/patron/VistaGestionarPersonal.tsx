@@ -39,6 +39,7 @@ interface PropiedadesVistaGestionarPersonal {
   trabajadores: Empleado[];
   idUsuarioActual?: string;
   moneda: MonedaPlanilla;
+  nubeActiva?: boolean;
   alCrearTrabajador: (trabajador: Empleado) => void;
   alActualizarTrabajador: (trabajadorActualizado: Empleado, trabajadorPrevio: Empleado) => void;
   alEliminarTrabajador: (trabajador: Empleado) => void;
@@ -66,6 +67,7 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
   trabajadores,
   idUsuarioActual,
   moneda,
+  nubeActiva = false,
   alCrearTrabajador,
   alActualizarTrabajador,
   alEliminarTrabajador
@@ -349,7 +351,7 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
       setErrorEdicion('El nombre completo no puede quedar vacío.');
       return;
     }
-    if (!contrasenaLimpia) {
+    if (!contrasenaLimpia && !nubeActiva) {
       setErrorEdicion('La contraseña de acceso no puede quedar vacía.');
       return;
     }
@@ -460,7 +462,7 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
           type="button"
           {...PROPS_PULSO_TACTIL}
           onClick={abrirModalNuevo}
-          className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-[0_6px_16px_-4px_rgba(16,185,129,0.65)] cursor-pointer shrink-0 transition-all"
+          className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#00c47c] via-[#10d98b] to-[#00b894] hover:from-[#10e093] hover:via-[#34e39e] hover:to-[#00c8a3] text-white font-black text-xs flex items-center gap-1.5 shadow-[0_6px_16px_-4px_rgba(16,185,129,0.5)] cursor-pointer shrink-0 transition-all"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Agregar Nuevo</span>
@@ -565,10 +567,10 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
                       disabled={edicionBloqueada}
                       {...(edicionBloqueada ? {} : PROPS_PULSO_TACTIL)}
                       onClick={() => alAbrirEdicion(trabajador)}
-                      className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all shadow-sm ${
+                      className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all ${
                         edicionBloqueada
-                          ? 'bg-slate-800/70 border-slate-700 text-slate-500 cursor-not-allowed'
-                          : 'bg-gradient-to-br from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 border-amber-300/60 text-slate-950 font-black cursor-pointer'
+                          ? 'bg-slate-800/70 border-slate-700 text-slate-500 cursor-not-allowed shadow-sm'
+                          : 'bg-gradient-to-br from-[#ea580c] via-[#f59e0b] to-[#d97706] hover:from-[#f97316] hover:to-[#f59e0b] border-amber-300/65 text-white font-black shadow-[0_0_9px_-2px_rgba(251,191,36,0.4)] hover:shadow-[0_0_12px_-1px_rgba(251,191,36,0.55)] cursor-pointer'
                       }`}
                       title={
                         edicionBloqueada
@@ -584,10 +586,10 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
                       disabled={protegido}
                       {...(protegido ? {} : PROPS_PULSO_TACTIL)}
                       onClick={() => setTrabajadorPorEliminar(trabajador)}
-                      className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all shadow-sm ${
+                      className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-all ${
                         protegido
-                          ? 'bg-slate-800/70 border-slate-700 text-slate-500 cursor-not-allowed'
-                          : 'bg-gradient-to-br from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 border-red-400/65 text-white cursor-pointer'
+                          ? 'bg-slate-800/70 border-slate-700 text-slate-500 cursor-not-allowed shadow-sm'
+                          : 'bg-gradient-to-br from-red-500 to-red-600 hover:from-red-400 hover:to-red-500 border-red-300/65 text-white shadow-[0_0_9px_-2px_rgba(248,113,113,0.4)] hover:shadow-[0_0_12px_-1px_rgba(248,113,113,0.55)] cursor-pointer'
                       }`}
                       title={
                         protegido
@@ -714,14 +716,14 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
           </div>
 
           {rolNuevoIntegrante === 'administrador' && (
-            <div className="px-2.5 py-2 rounded-xl bg-sky-950/45 border border-sky-500/40 text-[11px] text-sky-200 leading-snug">
+            <div className="px-2.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/65 text-[11px] text-sky-100 leading-snug">
               Registra su día normalmente en planilla; sus opciones avanzadas se habilitarán en el
               tercer rol.
             </div>
           )}
 
           {rolNuevoIntegrante === 'patron' && (
-            <div className="px-2.5 py-2 rounded-xl bg-indigo-950/50 border border-indigo-500/45 text-[11px] text-indigo-200 leading-snug">
+            <div className="px-2.5 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/65 text-[11px] text-indigo-100 leading-snug">
               Cuenta de Jefe: solo necesita nombre, usuario y contraseña. No registra asistencia ni
               entra en planilla.
             </div>
@@ -844,7 +846,7 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
             <motion.button
               type="submit"
               {...PROPS_PULSO_TACTIL}
-              className="min-h-[38px] px-4 py-1.5 rounded-lg bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black shadow-[0_6px_16px_-4px_rgba(16,185,129,0.6)] cursor-pointer"
+              className="min-h-[38px] px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#00c47c] via-[#10d98b] to-[#00b894] hover:from-[#10e093] hover:via-[#34e39e] hover:to-[#00c8a3] text-white font-black shadow-[0_6px_16px_-4px_rgba(16,185,129,0.5)] cursor-pointer"
             >
               {rolNuevoIntegrante === 'patron'
                 ? 'Guardar Jefe'
@@ -970,13 +972,16 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
                   </span>
                   <input
                     type={mostrarContrasenaEdicion ? 'text' : 'password'}
-                    required
+                    required={!nubeActiva}
+                    placeholder={
+                      nubeActiva ? 'Dejar vacío para mantener contraseña actual' : undefined
+                    }
                     value={edicionContrasenaTexto}
                     onChange={(evento) => {
                       setErrorEdicion(null);
                       setEdicionContrasenaTexto(evento.target.value);
                     }}
-                    className="w-full bg-transparent px-2.5 py-2 text-amber-100 font-mono font-bold focus:outline-none"
+                    className="w-full bg-transparent px-2.5 py-2 text-amber-100 placeholder:text-amber-200/45 placeholder:font-sans placeholder:font-normal font-mono font-bold focus:outline-none"
                   />
                   <button
                     type="button"
@@ -1086,7 +1091,7 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
                     }
                     className={`min-h-[38px] px-4 py-1.5 rounded-lg font-black transition-all ${
                       huboCambiosEnEdicion
-                        ? 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-[0_6px_16px_-4px_rgba(245,158,11,0.65)] cursor-pointer'
+                        ? 'bg-gradient-to-r from-[#ea580c] via-[#f59e0b] to-[#d97706] hover:from-[#f97316] hover:to-[#f59e0b] text-white shadow-[0_6px_16px_-4px_rgba(245,158,11,0.5)] cursor-pointer'
                         : 'bg-slate-800/80 border border-slate-700 text-slate-500 cursor-not-allowed'
                     }`}
                   >
@@ -1127,7 +1132,7 @@ export const VistaGestionarPersonal: React.FC<PropiedadesVistaGestionarPersonal>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-red-950/25 border border-red-500/35">
+            <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-red-500/20 border border-red-400/65">
               <ImagenAvatar
                 origenUrl={trabajadorPorEliminar.fotoPerfil}
                 textoAlternativo={trabajadorPorEliminar.nombre}

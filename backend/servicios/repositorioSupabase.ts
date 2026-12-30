@@ -8,7 +8,7 @@ import {
   leerEntornoServidor,
   tieneSupabaseConfigurado,
   type MapaEntorno
-} from '../config/entorno';
+} from '../config/entorno.ts';
 
 export const BUCKET_EVIDENCIAS_REPORTES = 'evidencias-reportes';
 export const MAXIMO_FOTOS_POR_REPORTE = 5;

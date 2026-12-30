@@ -72,33 +72,33 @@ const ESTILOS_CATEGORIA_PATRON: Record<
 > = {
   adelanto: {
     punto: 'bg-red-400',
-    insignia: 'bg-red-500/20 border-red-400/50 text-red-300',
+    insignia: 'bg-red-500/25 border-red-400/70 text-red-100',
     bordeIzquierdo: 'border-l-red-400',
-    botonActivo: 'bg-red-950/35 border-red-400/70 text-red-200'
+    botonActivo: 'bg-red-500/25 border-red-400/80 text-red-50'
   },
   prestamo: {
     punto: 'bg-violet-400',
-    insignia: 'bg-violet-500/20 border-violet-400/50 text-violet-300',
+    insignia: 'bg-violet-500/25 border-violet-400/70 text-violet-100',
     bordeIzquierdo: 'border-l-violet-400',
-    botonActivo: 'bg-violet-950/35 border-violet-400/70 text-violet-200'
+    botonActivo: 'bg-violet-500/25 border-violet-400/80 text-violet-50'
   },
   herramienta: {
     punto: 'bg-amber-400',
-    insignia: 'bg-amber-500/20 border-amber-400/50 text-amber-300',
+    insignia: 'bg-amber-500/25 border-amber-400/70 text-amber-100',
     bordeIzquierdo: 'border-l-amber-400',
-    botonActivo: 'bg-amber-950/35 border-amber-400/70 text-amber-200'
+    botonActivo: 'bg-amber-500/25 border-amber-400/80 text-amber-50'
   },
   material: {
     punto: 'bg-cyan-400',
-    insignia: 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300',
+    insignia: 'bg-cyan-500/25 border-cyan-400/70 text-cyan-100',
     bordeIzquierdo: 'border-l-cyan-400',
-    botonActivo: 'bg-cyan-950/35 border-cyan-400/70 text-cyan-200'
+    botonActivo: 'bg-cyan-500/25 border-cyan-400/80 text-cyan-50'
   },
   otro: {
     punto: 'bg-indigo-400',
-    insignia: 'bg-indigo-500/20 border-indigo-400/50 text-indigo-300',
+    insignia: 'bg-indigo-500/25 border-indigo-400/70 text-indigo-100',
     bordeIzquierdo: 'border-l-indigo-400',
-    botonActivo: 'bg-indigo-950/35 border-indigo-400/70 text-indigo-200'
+    botonActivo: 'bg-indigo-500/25 border-indigo-400/80 text-indigo-50'
   }
 };
 
@@ -936,7 +936,7 @@ export const VistaDescuentos: React.FC<PropiedadesVistaDescuentos> = ({
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-red-950/30 border border-red-500/40 text-xs text-slate-200 leading-relaxed space-y-1">
+            <div className="p-3 rounded-xl bg-red-500/20 border border-red-400/65 text-xs text-red-50 leading-relaxed space-y-1">
               <p>
                 ¿Deseas eliminar el descuento de{' '}
                 <strong className="text-red-300 font-black tabular-nums">

@@ -495,19 +495,20 @@ export const VistaHistorial: React.FC<PropiedadesVistaHistorial> = ({
                             ? {
                                 etiqueta: 'Agregado',
                                 clases:
-                                  'bg-emerald-950 text-emerald-300 border-emerald-500/50',
+                                  'bg-emerald-500/25 text-emerald-100 border-emerald-400/75',
                                 Icono: UserPlus
                               }
                             : entrada.accion === 'actualizado'
                               ? {
                                   etiqueta: 'Modificado',
                                   clases:
-                                    'bg-amber-950 text-amber-300 border-amber-500/50',
+                                    'bg-amber-500/25 text-amber-100 border-amber-400/75',
                                   Icono: Edit3
                                 }
                               : {
                                   etiqueta: 'Eliminado',
-                                  clases: 'bg-red-950 text-red-300 border-red-500/50',
+                                  clases:
+                                    'bg-red-500/28 text-red-100 border-red-400/80',
                                   Icono: Trash2
                                 };
 
@@ -651,7 +652,7 @@ export const VistaHistorial: React.FC<PropiedadesVistaHistorial> = ({
             {/* Tarjetas detalladas remarcadas con colores por rubro */}
             <div className="grid grid-cols-2 gap-2.5">
               {/* Trabajadores */}
-              <div className="col-span-2 rounded-xl p-3 bg-indigo-950/45 border border-indigo-500/45 flex items-center justify-between gap-2">
+              <div className="col-span-2 rounded-xl p-3 bg-indigo-500/20 border border-indigo-400/65 flex items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-indigo-300">
                     <Users className="w-3.5 h-3.5 shrink-0" />
@@ -669,7 +670,7 @@ export const VistaHistorial: React.FC<PropiedadesVistaHistorial> = ({
               </div>
 
               {/* Días Laborados */}
-              <div className="rounded-xl p-3 bg-emerald-950/40 border border-emerald-500/45 space-y-1">
+              <div className="rounded-xl p-3 bg-emerald-500/20 border border-emerald-400/65 space-y-1">
                 <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   <CalendarCheck2 className="w-3.5 h-3.5 shrink-0" />
                   <span>Días Laborados</span>
@@ -689,7 +690,7 @@ export const VistaHistorial: React.FC<PropiedadesVistaHistorial> = ({
               </div>
 
               {/* Horas Extra */}
-              <div className="rounded-xl p-3 bg-amber-950/40 border border-amber-500/45 space-y-1">
+              <div className="rounded-xl p-3 bg-amber-500/20 border border-amber-400/65 space-y-1">
                 <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
                   <Clock className="w-3.5 h-3.5 shrink-0" />
                   <span>Horas Extra</span>
@@ -725,7 +726,7 @@ export const VistaHistorial: React.FC<PropiedadesVistaHistorial> = ({
                   setResumenEnDetalle(null);
                   alSeleccionarPeriodo(periodoDestino);
                 }}
-                className="min-h-[40px] py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-500 hover:from-cyan-400 hover:to-sky-400 text-slate-950 text-xs font-black shadow-[0_6px_16px_-4px_rgba(34,211,238,0.55)] cursor-pointer transition-all"
+                className="min-h-[40px] py-2 rounded-xl bg-gradient-to-r from-[#0284c7] via-[#0095ff] to-[#00b4d8] hover:from-[#0369a1] hover:via-[#0284c7] hover:to-[#0891b2] text-white text-xs font-black shadow-[0_6px_16px_-4px_rgba(34,211,238,0.5)] cursor-pointer transition-all"
               >
                 Ver Trabajadores
               </motion.button>

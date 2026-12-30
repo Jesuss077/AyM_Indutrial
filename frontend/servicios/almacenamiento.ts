@@ -596,17 +596,17 @@ function migrarEmpleadoAlmacenado(crudo: Record<string, unknown>): Empleado {
     salarioMensual = 0;
     salarioDiario = 0;
     tarifaPorHora = 0;
-  } else if (!salarioDiario || multiplicadorCrudo !== FACTOR_HORA_EXTRA_NORMAL || usuario === 'juan') {
-    if (usuario === 'juan') {
-      salarioDiario = 275;
-      salarioMensual = 6600;
-      tarifaPorHora = 34.375;
-    } else if (salarioMensual) {
+  } else if (!salarioDiario || multiplicadorCrudo !== FACTOR_HORA_EXTRA_NORMAL) {
+    if (salarioMensual) {
       salarioDiario = calcularDiarioDesdeMensual(salarioMensual);
       tarifaPorHora = calcularTarifaHoraDesdeDiario(salarioDiario);
     } else if (tarifaPorHora) {
       salarioDiario = Number((tarifaPorHora * 8).toFixed(3));
       salarioMensual = calcularMensualDesdeDiario(salarioDiario);
+    } else if (usuario === 'juan') {
+      salarioDiario = 275;
+      salarioMensual = 6600;
+      tarifaPorHora = 34.375;
     } else {
       salarioMensual = 4800;
       salarioDiario = 200;

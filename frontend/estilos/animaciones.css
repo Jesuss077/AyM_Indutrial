@@ -303,6 +303,12 @@
   --paso-riel: 48px;
 }
 
+@media (min-width: 1024px) {
+  .pista-riel-navegacion {
+    --paso-riel: 60px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

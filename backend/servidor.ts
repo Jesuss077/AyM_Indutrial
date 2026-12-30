@@ -1,10 +1,10 @@
 import 'dotenv/config';
 import path from 'node:path';
 import express, { type Request, type Response } from 'express';
-import { leerEntornoServidor } from './config/entorno';
-import { crearRouterDatosNube } from './rutas/datosNube';
-import { crearRouterJefeOtp } from './rutas/jefeOtp';
-import { crearRouterSalud } from './rutas/salud';
+import { leerEntornoServidor } from './config/entorno.ts';
+import { crearRouterDatosNube } from './rutas/datosNube.ts';
+import { crearRouterJefeOtp } from './rutas/jefeOtp.ts';
+import { crearRouterSalud } from './rutas/salud.ts';
 
 const RAIZ_PROYECTO = path.resolve(import.meta.dirname, '..');
 

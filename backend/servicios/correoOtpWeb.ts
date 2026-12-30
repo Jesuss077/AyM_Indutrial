@@ -7,7 +7,7 @@ import {
   leerEntornoServidor,
   obtenerProveedorCorreoActivo,
   type MapaEntorno
-} from '../config/entorno';
+} from '../config/entorno.ts';
 
 interface CargaTokenOtp {
   jti: string;

@@ -7,6 +7,8 @@ import {
   eliminarDataUrlImagenReporte,
   obtenerDataUrlImagenReporte
 } from '../../servicios/almacenamientoMultimedia';
+import { cargarBlobUrlFotoPrivada } from '../../servicios/clienteApi';
+import { ImagenReportePrivada } from '../compartidos/ImagenReportePrivada';
 import {
   calcularDesgloseTurno,
   formatearHora12h,
@@ -302,11 +304,21 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
   };
 
   const alAbrirZoomImagen = async (imagen: ImagenReporteDiario) => {
-    const imagenInicial = imagen.urlRespaldo || imagen.urlMiniatura;
+    const esRutaPrivadaApi = Boolean(imagen.urlRespaldo?.startsWith('/api/datos/fotos/'));
+    const imagenInicial = esRutaPrivadaApi
+      ? imagen.urlMiniatura
+      : imagen.urlRespaldo || imagen.urlMiniatura;
     setFotoEnZoom({ url: imagenInicial, nombre: imagen.nombreArchivo });
     const imagenCompleta = await obtenerDataUrlImagenReporte(imagen.id);
     if (imagenCompleta) {
       setFotoEnZoom({ url: imagenCompleta, nombre: imagen.nombreArchivo });
+      return;
+    }
+    if (esRutaPrivadaApi && imagen.urlRespaldo) {
+      const blobUrl = await cargarBlobUrlFotoPrivada(imagen.urlRespaldo);
+      if (blobUrl) {
+        setFotoEnZoom({ url: blobUrl, nombre: imagen.nombreArchivo });
+      }
     }
   };
 
@@ -409,7 +421,7 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
             <button
               type="button"
               onClick={alVolverInicio}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm inline-flex items-center justify-center gap-2 shadow-[0_8px_20px_-4px_rgba(16,185,129,0.65)] transition-all cursor-pointer"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#00c47c] via-[#10d98b] to-[#00b894] hover:from-[#10e093] hover:via-[#34e39e] hover:to-[#00c8a3] text-white font-black text-sm inline-flex items-center justify-center gap-2 shadow-[0_6px_16px_-4px_rgba(16,185,129,0.5)] transition-all cursor-pointer"
             >
               <Home className="w-4 h-4" />
               <span>Volver al Menú Principal</span>
@@ -474,9 +486,7 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
                     }}
                     className={`relative z-10 p-2.5 rounded-lg text-xs font-black transition-colors duration-200 cursor-pointer active:scale-95 ${
                       activo
-                        ? opcion.id === 'laborado'
-                          ? 'text-slate-950'
-                          : 'text-white'
+                        ? 'text-white'
                         : 'text-slate-300 hover:text-white'
                     }`}
                   >
@@ -486,8 +496,8 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
                         transition={RESORTE_INDICADOR}
                         className={`absolute inset-0 -z-10 rounded-lg shadow-md ${
                           opcion.id === 'laborado'
-                            ? 'bg-gradient-to-r from-emerald-400 to-teal-400 shadow-[0_4px_14px_-3px_rgba(16,185,129,0.7)]'
-                            : 'bg-gradient-to-r from-red-500 to-rose-500 shadow-[0_4px_14px_-3px_rgba(239,68,68,0.7)]'
+                            ? 'bg-gradient-to-r from-[#00c47c] via-[#10d98b] to-[#00b894] shadow-[0_4px_12px_-3px_rgba(16,185,129,0.5)]'
+                            : 'bg-gradient-to-r from-[#ef4444] via-[#f43f5e] to-[#e11d48] shadow-[0_4px_12px_-3px_rgba(239,68,68,0.5)]'
                         }`}
                       />
                     )}
@@ -504,8 +514,8 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
           <>
             {/* Aviso informativo de Día Feriado / Asueto activado por Patrón (solo lectura para trabajador) */}
             {esFeriadoRegistro && (
-              <div className="rounded-2xl bg-violet-950/60 border border-violet-500/60 p-3.5 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-violet-600 border border-violet-400 text-white flex items-center justify-center shrink-0">
+              <div className="rounded-2xl bg-violet-500/22 border border-violet-400/70 p-3.5 flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-violet-500 border border-violet-300 text-white flex items-center justify-center shrink-0">
                   <CalendarHeart className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -514,7 +524,7 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
                         Feriado / Asueto Activado por Administración
                       </span>
                       {feriadoCalendario && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-violet-900 border border-violet-400/50 text-violet-100 font-bold">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-violet-500/40 border border-violet-300/70 text-white font-bold">
                           {feriadoCalendario.nombre}
                         </span>
                       )}
@@ -524,11 +534,35 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
             )}
 
             {/* Selección obligatoria de Planta / Lugar del Trabajo */}
-            <div className="space-y-2.5 p-4 rounded-2xl bg-white/[0.04] border border-teal-500/35">
-              <span className="text-[11px] font-black uppercase text-teal-300 flex items-center gap-1.5">
-                <Factory className="w-3.5 h-3.5 text-teal-400" />
-                <span>Lugar del Trabajo *</span>
-              </span>
+            <div
+              className={`space-y-2.5 p-4 rounded-2xl bg-white/[0.04] border transition-colors duration-200 ${
+                plantaRegistro
+                  ? 'border-teal-400/55 shadow-[0_8px_24px_-12px_rgba(20,184,166,0.45)]'
+                  : 'border-slate-700/80'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-black uppercase text-teal-300 flex items-center gap-1.5">
+                  <Factory className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                  <span>Lugar del Trabajo *</span>
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition-colors ${
+                    plantaRegistro
+                      ? 'bg-teal-500/20 border-teal-400/60 text-teal-200'
+                      : 'bg-slate-800/90 border-slate-600/70 text-slate-300'
+                  }`}
+                >
+                  {plantaRegistro ? (
+                    <>
+                      <Check className="w-2.5 h-2.5 text-teal-300 shrink-0" />
+                      <span>Listo</span>
+                    </>
+                  ) : (
+                    'Pendiente'
+                  )}
+                </span>
+              </div>
 
               <button
                 type="button"
@@ -537,38 +571,51 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
                   setPanelHorarioAbierto(null);
                   setPanelPlantaAbierto((previo) => !previo);
                 }}
-                className={`w-full p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                className={`w-full p-3 rounded-xl border text-left flex items-center justify-between gap-2.5 transition-all duration-200 cursor-pointer active:scale-[0.99] ${
                   panelPlantaAbierto
-                    ? 'bg-teal-900/60 border-teal-400 text-white shadow-[0_0_12px_-3px_rgba(20,184,166,0.5)]'
+                    ? 'bg-teal-500/30 border-teal-300 text-white shadow-[0_0_18px_-4px_rgba(45,212,191,0.7)] ring-1 ring-teal-300/50'
                     : plantaRegistro
-                      ? 'bg-teal-950/40 border-teal-500/45 text-white hover:border-teal-400'
-                      : 'bg-amber-950/35 border-amber-500/60 text-amber-200 hover:border-amber-400'
+                      ? 'bg-gradient-to-r from-teal-500/25 via-teal-500/15 to-emerald-500/15 border-teal-400/80 text-white shadow-[0_6px_18px_-6px_rgba(20,184,166,0.55)] hover:border-teal-300'
+                      : 'bg-slate-900/75 border-dashed border-teal-400/55 text-slate-200 hover:bg-slate-800/80 hover:border-teal-300/80'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
+                    className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${
                       plantaRegistro
-                        ? 'bg-teal-500/20 border-teal-400/55 text-teal-300'
-                        : 'bg-amber-500/15 border-amber-500/45 text-amber-300'
+                        ? 'bg-teal-400/25 border-teal-300/70 text-teal-200'
+                        : 'bg-slate-800/90 border-teal-400/35 text-teal-300'
                     }`}
                   >
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase text-teal-300/90 block leading-none">
-                      Planta / Ubicación
+                    <span className="text-[10px] font-bold uppercase text-teal-300/90 flex items-center gap-1 leading-none">
+                      <span>Planta / Ubicación</span>
+                      {plantaRegistro && <Check className="w-3 h-3 text-teal-300 shrink-0" />}
                     </span>
-                    <span className="text-sm font-black block truncate mt-1 leading-tight">
-                      {plantaRegistro || 'Seleccionar lugar del trabajo'}
+                    <span
+                      className={`text-sm font-black block truncate mt-1 leading-tight ${
+                        plantaRegistro ? 'text-white' : 'text-slate-200'
+                      }`}
+                    >
+                      {plantaRegistro || 'Elegir planta'}
                     </span>
                   </div>
                 </div>
-                <ChevronDown
-                  className={`w-4 h-4 shrink-0 text-teal-400 transition-transform duration-200 ${
-                    panelPlantaAbierto ? 'rotate-180' : ''
+                <span
+                  className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                    plantaRegistro || panelPlantaAbierto
+                      ? 'bg-teal-400/20 border-teal-300/50 text-teal-200'
+                      : 'bg-white/[0.06] border-white/15 text-teal-300'
                   }`}
-                />
+                >
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      panelPlantaAbierto ? 'rotate-180' : ''
+                    }`}
+                  />
+                </span>
               </button>
 
               {panelPlantaAbierto && (
@@ -614,73 +661,127 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
               )}
             </div>
 
-            <div className="space-y-4 p-4 rounded-2xl bg-white/[0.04] border border-sky-500/35 animacion-escalon-1">
+            <div
+              className={`space-y-4 p-4 rounded-2xl bg-white/[0.04] border transition-colors duration-200 animacion-escalon-1 ${
+                horarioCompletoMarcado
+                  ? 'border-sky-400/55 shadow-[0_8px_24px_-12px_rgba(56,189,248,0.45)]'
+                  : 'border-slate-700/80'
+              }`}
+            >
             {/* Botones desplegables Entrada y Salida */}
             <div className="space-y-3">
-              <span className="text-[11px] font-black uppercase text-sky-300 flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-sky-400" />
-                <span>Horario de Entrada y Salida *</span>
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-black uppercase text-sky-300 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                  <span>Horario de Entrada y Salida *</span>
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border tabular-nums transition-colors ${
+                    horarioCompletoMarcado
+                      ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
+                      : 'bg-slate-800/90 border-slate-600/70 text-slate-300'
+                  }`}
+                >
+                  {horarioCompletoMarcado ? (
+                    <>
+                      <Check className="w-2.5 h-2.5 text-emerald-300 shrink-0" />
+                      <span>Listo</span>
+                    </>
+                  ) : (
+                    `${(horaEntradaRegistro !== null ? 1 : 0) + (horaSalidaRegistro !== null ? 1 : 0)}/2`
+                  )}
+                </span>
+              </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-xs">
                 <button
                   type="button"
                   aria-expanded={panelHorarioAbierto === 'entrada'}
                   onClick={() => alAlternarPanelHorario('entrada')}
-                  className={`p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                  className={`p-3 rounded-xl border text-left flex items-center justify-between gap-1.5 transition-all duration-200 cursor-pointer active:scale-[0.98] ${
                     panelHorarioAbierto === 'entrada'
-                      ? 'bg-sky-900/70 border-sky-400 text-white shadow-[0_0_12px_-3px_rgba(56,189,248,0.5)]'
+                      ? 'bg-sky-500/30 border-sky-300 text-white shadow-[0_0_16px_-4px_rgba(56,189,248,0.7)] ring-1 ring-sky-300/50'
                       : horaEntradaRegistro !== null
-                        ? 'bg-sky-950/40 border-sky-500/45 text-white hover:border-sky-400'
-                        : 'bg-amber-950/35 border-amber-500/60 text-amber-200 hover:border-amber-400'
+                        ? 'bg-gradient-to-br from-sky-500/25 to-cyan-500/15 border-sky-400/80 text-white shadow-[0_6px_16px_-6px_rgba(56,189,248,0.55)] hover:border-sky-300'
+                        : 'bg-slate-900/75 border-dashed border-sky-400/55 text-slate-200 hover:bg-slate-800/80 hover:border-sky-300/80'
                   }`}
                 >
                   <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase text-sky-300/90 block">
-                      Entrada
+                    <span className="text-[10px] font-bold uppercase text-sky-300/95 flex items-center gap-1 leading-none">
+                      <span>Entrada</span>
+                      {horaEntradaRegistro !== null && (
+                        <Check className="w-3 h-3 text-sky-300 shrink-0" />
+                      )}
                     </span>
-                    <span className="text-sm font-black tabular-nums block truncate mt-0.5">
+                    <span
+                      className={`text-[13px] font-black tabular-nums block whitespace-nowrap mt-1 leading-tight ${
+                        horaEntradaRegistro !== null ? 'text-white' : 'text-slate-200'
+                      }`}
+                    >
                       {horaEntradaRegistro !== null
                         ? formatearHora12h(horaEntradaRegistro)
-                        : 'Seleccionar'}
+                        : 'Elegir hora'}
                     </span>
                   </div>
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-sky-400 transition-transform duration-200 ${
-                      panelHorarioAbierto === 'entrada' ? 'rotate-180' : ''
+                  <span
+                    className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                      horaEntradaRegistro !== null || panelHorarioAbierto === 'entrada'
+                        ? 'bg-sky-400/20 border-sky-300/50 text-sky-200'
+                        : 'bg-white/[0.06] border-white/15 text-sky-300'
                     }`}
-                  />
+                  >
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        panelHorarioAbierto === 'entrada' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </span>
                 </button>
 
                 <button
                   type="button"
                   aria-expanded={panelHorarioAbierto === 'salida'}
                   onClick={() => alAlternarPanelHorario('salida')}
-                  className={`p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                  className={`p-3 rounded-xl border text-left flex items-center justify-between gap-1.5 transition-all duration-200 cursor-pointer active:scale-[0.98] ${
                     panelHorarioAbierto === 'salida'
-                      ? 'bg-emerald-900/70 border-emerald-400 text-white shadow-[0_0_12px_-3px_rgba(16,185,129,0.5)]'
+                      ? 'bg-emerald-500/30 border-emerald-300 text-white shadow-[0_0_16px_-4px_rgba(52,211,153,0.7)] ring-1 ring-emerald-300/50'
                       : horaSalidaRegistro !== null
-                        ? 'bg-emerald-950/40 border-emerald-500/45 text-white hover:border-emerald-400'
-                        : 'bg-amber-950/35 border-amber-500/60 text-amber-200 hover:border-amber-400'
+                        ? 'bg-gradient-to-br from-emerald-500/25 to-teal-500/15 border-emerald-400/80 text-white shadow-[0_6px_16px_-6px_rgba(16,185,129,0.55)] hover:border-emerald-300'
+                        : 'bg-slate-900/75 border-dashed border-emerald-400/55 text-slate-200 hover:bg-slate-800/80 hover:border-emerald-300/80'
                   }`}
                 >
                   <div className="min-w-0">
-                    <span className="text-[10px] font-bold uppercase text-emerald-300/90 block">
-                      Salida
+                    <span className="text-[10px] font-bold uppercase text-emerald-300/95 flex items-center gap-1 leading-none">
+                      <span>Salida</span>
+                      {horaSalidaRegistro !== null && (
+                        <Check className="w-3 h-3 text-emerald-300 shrink-0" />
+                      )}
                     </span>
-                    <span className="text-sm font-black tabular-nums block truncate mt-0.5">
+                    <span
+                      className={`text-[13px] font-black tabular-nums block whitespace-nowrap mt-1 leading-tight ${
+                        horaSalidaRegistro !== null ? 'text-white' : 'text-slate-200'
+                      }`}
+                    >
                       {horaSalidaRegistro !== null
                         ? `${formatearHora12h(horaSalidaRegistro)}${
                             desplazamientoDiaSalidaRegistro > 0 ? ' (+1d)' : ''
                           }`
-                        : 'Seleccionar'}
+                        : 'Elegir hora'}
                     </span>
                   </div>
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-emerald-400 transition-transform duration-200 ${
-                      panelHorarioAbierto === 'salida' ? 'rotate-180' : ''
+                  <span
+                    className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                      horaSalidaRegistro !== null || panelHorarioAbierto === 'salida'
+                        ? 'bg-emerald-400/20 border-emerald-300/50 text-emerald-200'
+                        : 'bg-white/[0.06] border-white/15 text-emerald-300'
                     }`}
-                  />
+                  >
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        panelHorarioAbierto === 'salida' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </span>
                 </button>
               </div>
 
@@ -778,8 +879,8 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
                 <div
                   className={`p-2.5 rounded-xl border text-xs ${
                     resultadoTurno?.esRangoValido
-                      ? 'bg-gradient-to-r from-emerald-950/50 via-slate-900 to-sky-950/40 border-emerald-400/55'
-                      : 'bg-red-950 border-red-500/60'
+                      ? 'bg-gradient-to-r from-emerald-500/22 via-slate-900/80 to-sky-500/22 border-emerald-400/65'
+                      : 'bg-red-500/25 border-red-400/75'
                   }`}
                 >
                   {resultadoTurno && resultadoTurno.esRangoValido ? (
@@ -894,10 +995,10 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
               <span
                 className={`px-2.5 py-1 rounded-lg border text-[11px] font-mono font-bold tabular-nums ${
                   alcanzoLimiteFotos
-                    ? 'bg-amber-950 border-amber-500/60 text-amber-300'
+                    ? 'bg-amber-500/25 border-amber-400/75 text-amber-100'
                     : imagenesRegistro.length === 0
-                      ? 'bg-red-950 border-red-500/50 text-red-300'
-                      : 'bg-sky-950/70 border-sky-400/50 text-sky-200'
+                      ? 'bg-red-500/30 border-red-400/80 text-red-100'
+                      : 'bg-sky-500/25 border-sky-300/75 text-sky-100'
                 }`}
               >
                 {imagenesRegistro.length} / {MAXIMO_IMAGENES_REPORTE_DIARIO} fotos
@@ -921,7 +1022,7 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
                 className={`w-full py-2.5 px-4 rounded-xl border text-xs flex items-center justify-center gap-2 transition-all ${
                   alcanzoLimiteFotos
                     ? 'bg-slate-900 border-slate-800 text-slate-500 font-bold cursor-not-allowed'
-                    : 'bg-gradient-to-r from-sky-500 to-cyan-500 hover:from-sky-400 hover:to-cyan-400 border-sky-300/65 text-slate-950 font-black shadow-[0_6px_16px_-4px_rgba(56,189,248,0.65)] cursor-pointer'
+                    : 'bg-gradient-to-r from-[#0284c7] via-[#0095ff] to-[#00b4d8] hover:from-[#0369a1] hover:via-[#0284c7] hover:to-[#0891b2] border-sky-300/65 text-white font-black shadow-[0_6px_16px_-4px_rgba(56,189,248,0.5)] cursor-pointer'
                 }`}
               >
                 {procesandoImagenes ? (
@@ -953,8 +1054,8 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
             </AnimatePresence>
 
             {avisoImagenes && (
-              <div className="p-2.5 rounded-xl bg-amber-950 border border-amber-500/50 text-amber-200 text-xs flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="p-2.5 rounded-xl bg-amber-500/22 border border-amber-400/70 text-amber-100 text-xs flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                 <span>{avisoImagenes}</span>
               </div>
             )}
@@ -975,8 +1076,8 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
                       className="w-full h-full cursor-pointer block focus:outline-none"
                       title="Toca para ampliar"
                     >
-                      <img
-                        src={imagen.urlMiniatura || imagen.urlRespaldo}
+                      <ImagenReportePrivada
+                        imagen={imagen}
                         alt={`Foto ${indice + 1}`}
                         className="w-full h-full object-cover"
                       />
@@ -1017,9 +1118,9 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              className="p-3 rounded-xl bg-red-950 border border-red-500/60 text-red-200 text-xs font-semibold flex items-start gap-2"
+              className="p-3 rounded-xl bg-red-500/25 border border-red-400/75 text-red-100 text-xs font-semibold flex items-start gap-2"
             >
-              <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+              <AlertTriangle className="w-4 h-4 text-red-300 shrink-0 mt-0.5" />
               <span>{errorValidacion}</span>
             </motion.div>
           )}
@@ -1029,7 +1130,7 @@ export const FormularioRegistroDiario: React.FC<PropiedadesFormularioRegistroDia
           type="submit"
           {...(procesandoImagenes ? {} : PROPS_PULSO_TACTIL)}
           disabled={procesandoImagenes}
-          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-60 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-[0_8px_22px_-4px_rgba(16,185,129,0.7)] transition-all cursor-pointer"
+          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#00c47c] via-[#10d98b] to-[#00b894] hover:from-[#10e093] hover:via-[#34e39e] hover:to-[#00c8a3] disabled:opacity-60 text-white font-black text-sm flex items-center justify-center gap-2 shadow-[0_6px_18px_-4px_rgba(16,185,129,0.55)] transition-all cursor-pointer"
         >
           <Save className="w-4 h-4" />
           <span>Guardar Mi Registro Diario</span>

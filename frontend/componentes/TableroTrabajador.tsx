@@ -67,6 +67,7 @@ import {
 } from './compartidos/EscenarioSincronizado';
 import { TEMA_POR_SECCION_TRABAJADOR } from './compartidos/FondoAuraDinamico';
 import { usarNavegacionRuedaPc } from '../hooks/usarNavegacionRuedaPc';
+import { usarDeslizamientoSeccionesMovil } from '../hooks/usarDeslizamientoSeccionesMovil';
 import {
   BadgePercent,
   CheckCircle2,
@@ -362,6 +363,20 @@ export const TableroTrabajador: React.FC<PropiedadesTableroTrabajador> = ({
   );
 
   usarNavegacionRuedaPc({
+    referenciaContenedor: referenciaRaizTablero,
+    ordenSecciones: ordenSeccionesVisible,
+    seccionActiva,
+    alCambiarSeccion: navegarASeccionTrabajador,
+    deshabilitado:
+      estaCajonAbierto ||
+      Boolean(trabajadorEquipoSeleccionado) ||
+      Boolean(fotoPreviaPerfil) ||
+      Boolean(fotoEquipoPrevia) ||
+      Boolean(fechaReporteInspeccionado) ||
+      mostrarModalExitoGuardado
+  });
+
+  usarDeslizamientoSeccionesMovil({
     referenciaContenedor: referenciaRaizTablero,
     ordenSecciones: ordenSeccionesVisible,
     seccionActiva,
@@ -1155,7 +1170,7 @@ export const TableroTrabajador: React.FC<PropiedadesTableroTrabajador> = ({
                         </p>
                       </div>
 
-                      <div className="shrink-0 text-right px-3 py-1.5 rounded-xl tarjeta-cristal-hero border border-emerald-300/70">
+                      <div className="shrink-0 text-right px-3 py-1.5 rounded-xl tarjeta-cristal-hero border border-emerald-100/85">
                         <span className="text-[9px] font-bold uppercase tracking-wider text-emerald-50 block leading-none">
                           Total
                         </span>
@@ -1246,19 +1261,19 @@ export const TableroTrabajador: React.FC<PropiedadesTableroTrabajador> = ({
                               {registro?.planta ? (
                                 <span
                                   title={registro.planta}
-                                  className="inline-block max-w-full truncate px-1 py-0.5 rounded bg-teal-500/15 border border-teal-500/40 text-teal-200 text-[8.5px] sm:text-[10px] font-bold leading-none"
+                                  className="inline-flex items-center justify-center w-full max-w-[78px] sm:max-w-[96px] h-[20px] sm:h-[22px] px-1 rounded bg-teal-500/15 border border-teal-500/40 text-teal-200 text-[8.5px] sm:text-[10px] font-bold leading-none"
                                 >
-                                  {registro.planta}
+                                  <span className="truncate">{registro.planta}</span>
                                 </span>
                               ) : (
                                 <span className="text-slate-600 text-[9px]">-</span>
                               )}
                             </div>
 
-                            <div className="flex items-center justify-center min-w-0">
+                            <div className="flex items-center justify-center min-w-0 px-0.5">
                               {registro ? (
                                 <span
-                                  className={`inline-block px-1 py-0.5 rounded border text-[8.5px] sm:text-[10px] font-bold leading-none whitespace-nowrap ${
+                                  className={`inline-flex items-center justify-center w-full max-w-[74px] sm:max-w-[82px] h-[20px] sm:h-[22px] px-1 rounded border text-[8.5px] sm:text-[10px] font-bold leading-none whitespace-nowrap ${
                                     registro.estado === 'laborado'
                                       ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300 shadow-[0_0_8px_-3px_rgba(16,185,129,0.7)]'
                                       : registro.estado === 'descanso'
@@ -1275,7 +1290,7 @@ export const TableroTrabajador: React.FC<PropiedadesTableroTrabajador> = ({
                                       : 'Perm.'}
                                 </span>
                               ) : esDescansoAutomatico ? (
-                                <span className="inline-block px-1 py-0.5 rounded border text-[8.5px] sm:text-[10px] font-bold leading-none whitespace-nowrap bg-red-500/20 border-red-400/65 text-red-300 shadow-[0_0_8px_-3px_rgba(239,68,68,0.65)]">
+                                <span className="inline-flex items-center justify-center w-full max-w-[74px] sm:max-w-[82px] h-[20px] sm:h-[22px] px-1 rounded border text-[8.5px] sm:text-[10px] font-bold leading-none whitespace-nowrap bg-red-500/20 border-red-400/65 text-red-300 shadow-[0_0_8px_-3px_rgba(239,68,68,0.65)]">
                                   Descanso
                                 </span>
                               ) : (
@@ -1285,11 +1300,11 @@ export const TableroTrabajador: React.FC<PropiedadesTableroTrabajador> = ({
 
                             <div className="flex items-center justify-center font-mono tabular-nums min-w-0">
                               {horasExtra > 0 ? (
-                                <span className="inline-block px-1 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 font-bold text-amber-300 text-[9px] sm:text-[10px] leading-none">
+                                <span className="inline-flex items-center justify-center w-[34px] sm:w-[38px] h-[20px] sm:h-[22px] rounded bg-amber-500/15 border border-amber-400/40 font-bold text-amber-300 text-[9px] sm:text-[10px] leading-none">
                                   +{horasExtra}h
                                 </span>
                               ) : (
-                                <span className="text-center text-slate-600 font-semibold text-[9px] sm:text-[10px] leading-none">
+                                <span className="inline-flex items-center justify-center w-[34px] sm:w-[38px] h-[20px] sm:h-[22px] text-center text-slate-600 font-semibold text-[9px] sm:text-[10px] leading-none">
                                   0h
                                 </span>
                               )}
@@ -1522,14 +1537,14 @@ export const TableroTrabajador: React.FC<PropiedadesTableroTrabajador> = ({
                                   variants={VARIANTE_ITEM_STAGGER}
                                   className={`p-4 rounded-2xl border space-y-2 shadow-md ${
                                     aviso.esUrgente
-                                      ? 'bg-red-950/70 backdrop-blur-xl border-red-400/75 shadow-[0_10px_28px_-8px_rgba(220,38,38,0.45)]'
+                                      ? 'bg-red-500/22 backdrop-blur-xl border-red-400/85 shadow-[0_10px_28px_-8px_rgba(248,113,113,0.55)]'
                                       : 'tarjeta-industrial border-violet-400/40'
                                   }`}
                                 >
                                   <div className="flex items-start justify-between gap-2">
                                     <div className="flex items-center gap-2 flex-wrap">
                                       {aviso.esUrgente && (
-                                        <span className="px-2 py-0.5 rounded text-[10px] font-black bg-gradient-to-r from-red-600 to-red-700 text-white uppercase animacion-impulso-escala shadow-sm">
+                                        <span className="px-2 py-0.5 rounded text-[10px] font-black bg-gradient-to-r from-red-500 to-rose-500 text-white uppercase animacion-impulso-escala shadow-sm">
                                           Urgente
                                         </span>
                                       )}
@@ -1603,14 +1618,14 @@ export const TableroTrabajador: React.FC<PropiedadesTableroTrabajador> = ({
                               variants={VARIANTE_ITEM_STAGGER}
                               className={`p-4 rounded-2xl border space-y-2 shadow-md ${
                                 aviso.esUrgente
-                                  ? 'bg-red-950/70 backdrop-blur-xl border-red-500/75 shadow-[0_10px_28px_-8px_rgba(220,38,38,0.45)]'
+                                  ? 'bg-red-500/22 backdrop-blur-xl border-red-400/85 shadow-[0_10px_28px_-8px_rgba(248,113,113,0.55)]'
                                   : 'tarjeta-industrial border-violet-400/40'
                               }`}
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <div className="flex items-center gap-2 flex-wrap">
                                   {aviso.esUrgente && (
-                                    <span className="px-2 py-0.5 rounded text-[10px] font-black bg-gradient-to-r from-red-600 to-red-700 text-white uppercase animacion-impulso-escala shadow-sm">
+                                    <span className="px-2 py-0.5 rounded text-[10px] font-black bg-gradient-to-r from-red-500 to-rose-500 text-white uppercase animacion-impulso-escala shadow-sm">
                                       Urgente
                                     </span>
                                   )}

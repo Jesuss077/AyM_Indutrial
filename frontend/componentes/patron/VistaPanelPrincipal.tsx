@@ -316,7 +316,7 @@ export const VistaPanelPrincipal: React.FC<PropiedadesVistaPanelPrincipal> = ({
             setPestanaResumen('pendientes');
             setMostrarResumenPagos(true);
           }}
-          className="w-full rounded-2xl px-4 py-3.5 tarjeta-cristal-hero hover:brightness-110 border border-emerald-300/65 flex items-center justify-between gap-3 text-left transition-all cursor-pointer group"
+          className="w-full rounded-2xl px-4 py-3.5 tarjeta-cristal-hero hover:brightness-110 border border-emerald-100/85 flex items-center justify-between gap-3 text-left transition-all cursor-pointer group"
         >
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-11 h-11 rounded-xl bg-white/20 border border-white/35 flex items-center justify-center text-white shrink-0 shadow-inner">
@@ -749,7 +749,7 @@ export const VistaPanelPrincipal: React.FC<PropiedadesVistaPanelPrincipal> = ({
                 )}
               </>
             ) : (
-              <div className="py-8 px-4 text-center rounded-xl bg-emerald-950/25 border border-emerald-500/35 space-y-1.5">
+              <div className="py-8 px-4 text-center rounded-xl bg-emerald-500/18 border border-emerald-400/60 space-y-1.5">
                 <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
                 <p className="text-xs font-bold text-white">
                   {trabajadoresPagados.length > 0
@@ -878,7 +878,7 @@ export const VistaPanelPrincipal: React.FC<PropiedadesVistaPanelPrincipal> = ({
                   alMarcarTrabajadorPagado(trabajadorAConfirmarPago.idEmpleado);
                   setTrabajadorAConfirmarPago(null);
                 }}
-                className="min-h-[42px] py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-black shadow-[0_6px_16px_-4px_rgba(16,185,129,0.65)] cursor-pointer transition-all"
+                className="min-h-[42px] py-2.5 rounded-xl bg-gradient-to-r from-[#00c47c] via-[#10d98b] to-[#00b894] hover:from-[#10e093] hover:via-[#34e39e] hover:to-[#00c8a3] text-white text-xs font-black shadow-[0_6px_16px_-4px_rgba(16,185,129,0.5)] cursor-pointer transition-all"
               >
                 Trabajador pagado
               </motion.button>

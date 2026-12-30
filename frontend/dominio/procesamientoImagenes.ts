@@ -426,8 +426,8 @@ export async function procesarFotoPerfilResiliente(archivo: File): Promise<strin
       fuenteDecodificada.fuente,
       fuenteDecodificada.ancho,
       fuenteDecodificada.alto,
-      400,
-      0.82
+      320,
+      0.78
     );
     return optimizada.dataUrl;
   } finally {

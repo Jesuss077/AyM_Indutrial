@@ -1,11 +1,17 @@
 import type { MapaEntorno } from '../../../backend/config/entorno';
 import {
   ejecutarLimpiezaFotosNube,
+  eliminarDescuentoNube,
+  eliminarEmpleadoNube,
   eliminarFotoReporteNube,
+  eliminarMensajeNube,
+  eliminarPlantaNube,
   guardarAuditoriaNube,
   guardarDescuentoNube,
   guardarEmpleadoNube,
+  guardarFeriadosNube,
   guardarMensajeNube,
+  guardarPagosEfectivoNube,
   guardarPlantaNube,
   guardarRegistroDiarioNube,
   obtenerFotoPrivadaNube,
@@ -23,6 +29,8 @@ interface ContextoCloudflareRuta {
   params: { ruta?: string | string[] };
 }
 
+const HEADERS_NO_STORE = { 'Cache-Control': 'no-store' };
+
 async function leerCuerpoJson(request: Request): Promise<Record<string, unknown>> {
   try {
     const parsed = (await request.json()) as unknown;
@@ -36,7 +44,10 @@ export async function onRequest(context: ContextoCloudflareRuta): Promise<Respon
   const token = extraerTokenBearerDesdeEncabezado(context.request.headers.get('authorization'));
   const sesion = token ? await verificarTokenSesion(token, context.env) : null;
   if (!sesion) {
-    return Response.json({ ok: false, mensaje: 'Sesión no autorizada o expirada.' }, { status: 401 });
+    return Response.json(
+      { ok: false, mensaje: 'Sesión no autorizada o expirada.' },
+      { status: 401, headers: HEADERS_NO_STORE }
+    );
   }
 
   const segmentos = Array.isArray(context.params.ruta)
@@ -45,20 +56,40 @@ export async function onRequest(context: ContextoCloudflareRuta): Promise<Respon
       ? context.params.ruta.split('/').filter(Boolean)
       : [];
   const recurso = segmentos[0] ?? '';
+  const idRecurso = segmentos[1] ?? '';
   const metodo = context.request.method.toUpperCase();
 
   if (metodo === 'GET' && recurso === 'sincronizar') {
     const res = await sincronizarDatosNube(sesion, context.env);
-    return Response.json(res.body, { status: res.status });
+    return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
   }
 
-  if (recurso === 'fotos' && segmentos[1]) {
+  if (recurso === 'fotos' && idRecurso) {
     if (metodo === 'GET') {
-      return obtenerFotoPrivadaNube(sesion, segmentos[1], context.env);
+      return obtenerFotoPrivadaNube(sesion, idRecurso, context.env);
     }
     if (metodo === 'DELETE') {
-      const res = await eliminarFotoReporteNube(sesion, segmentos[1], context.env);
-      return Response.json(res.body, { status: res.status });
+      const res = await eliminarFotoReporteNube(sesion, idRecurso, context.env);
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
+    }
+  }
+
+  if (metodo === 'DELETE' && idRecurso) {
+    if (recurso === 'descuentos') {
+      const res = await eliminarDescuentoNube(sesion, idRecurso, context.env);
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
+    }
+    if (recurso === 'empleados') {
+      const res = await eliminarEmpleadoNube(sesion, idRecurso, context.env);
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
+    }
+    if (recurso === 'mensajes') {
+      const res = await eliminarMensajeNube(sesion, idRecurso, context.env);
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
+    }
+    if (recurso === 'plantas') {
+      const res = await eliminarPlantaNube(sesion, idRecurso, context.env);
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
     }
   }
 
@@ -66,37 +97,48 @@ export async function onRequest(context: ContextoCloudflareRuta): Promise<Respon
     const cuerpo = await leerCuerpoJson(context.request);
     if (recurso === 'registros') {
       const res = await guardarRegistroDiarioNube(sesion, cuerpo, context.env);
-      return Response.json(res.body, { status: res.status });
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
     }
     if (recurso === 'fotos') {
       const res = await subirFotoReporteNube(sesion, cuerpo, context.env);
-      return Response.json(res.body, { status: res.status });
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
     }
     if (recurso === 'limpiar-fotos') {
       const res = await ejecutarLimpiezaFotosNube(sesion, cuerpo, context.env);
-      return Response.json(res.body, { status: res.status });
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
     }
     if (recurso === 'descuentos') {
       const res = await guardarDescuentoNube(sesion, cuerpo, context.env);
-      return Response.json(res.body, { status: res.status });
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
     }
     if (recurso === 'empleados') {
       const res = await guardarEmpleadoNube(sesion, cuerpo, context.env);
-      return Response.json(res.body, { status: res.status });
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
     }
     if (recurso === 'mensajes') {
       const res = await guardarMensajeNube(sesion, cuerpo, context.env);
-      return Response.json(res.body, { status: res.status });
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
     }
     if (recurso === 'plantas') {
       const res = await guardarPlantaNube(sesion, cuerpo, context.env);
-      return Response.json(res.body, { status: res.status });
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
+    }
+    if (recurso === 'feriados') {
+      const res = await guardarFeriadosNube(sesion, cuerpo, context.env);
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
+    }
+    if (recurso === 'pagos-efectivo') {
+      const res = await guardarPagosEfectivoNube(sesion, cuerpo, context.env);
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
     }
     if (recurso === 'auditoria') {
       const res = await guardarAuditoriaNube(sesion, cuerpo, context.env);
-      return Response.json(res.body, { status: res.status });
+      return Response.json(res.body, { status: res.status, headers: HEADERS_NO_STORE });
     }
   }
 
-  return Response.json({ ok: false, mensaje: 'Ruta de datos no encontrada.' }, { status: 404 });
+  return Response.json(
+    { ok: false, mensaje: 'Ruta de datos no encontrada.' },
+    { status: 404, headers: HEADERS_NO_STORE }
+  );
 }

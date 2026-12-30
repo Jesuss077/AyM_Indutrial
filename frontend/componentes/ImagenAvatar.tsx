@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 /** Propiedades del componente ImagenAvatar */
 interface PropiedadesImagenAvatar {
@@ -27,6 +27,10 @@ export const ImagenAvatar: React.FC<PropiedadesImagenAvatar> = ({
   titulo
 }) => {
   const [tieneErrorCarga, setTieneErrorCarga] = useState(false);
+
+  useEffect(() => {
+    setTieneErrorCarga(false);
+  }, [origenUrl]);
 
   const iniciales =
     textoAlternativo

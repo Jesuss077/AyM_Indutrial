@@ -1,23 +1,29 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import {
   ejecutarLimpiezaFotosNube,
+  eliminarDescuentoNube,
+  eliminarEmpleadoNube,
   eliminarFotoReporteNube,
+  eliminarMensajeNube,
+  eliminarPlantaNube,
   guardarAuditoriaNube,
   guardarDescuentoNube,
   guardarEmpleadoNube,
+  guardarFeriadosNube,
   guardarMensajeNube,
+  guardarPagosEfectivoNube,
   guardarPlantaNube,
   guardarRegistroDiarioNube,
   obtenerFotoPrivadaNube,
   procesarLoginNube,
   sincronizarDatosNube,
   subirFotoReporteNube
-} from '../servicios/datosNube';
+} from '../servicios/datosNube.ts';
 import {
   extraerTokenBearerDesdeEncabezado,
   verificarTokenSesion,
   type CargaSesionUsuario
-} from '../servicios/sesionServidor';
+} from '../servicios/sesionServidor.ts';
 
 interface SolicitudConSesion extends Request {
   sesionUsuario?: CargaSesionUsuario;
@@ -96,10 +102,20 @@ export function crearRouterDatosNube(): Router {
     res.status(resultado.status).json(resultado.body);
   });
 
+  router.delete('/datos/descuentos/:id', requerirSesionExpress, async (req: SolicitudConSesion, res: Response) => {
+    const resultado = await eliminarDescuentoNube(req.sesionUsuario!, String(req.params.id ?? ''));
+    res.status(resultado.status).json(resultado.body);
+  });
+
   router.post('/datos/empleados', requerirSesionExpress, async (req: SolicitudConSesion, res: Response) => {
     const cuerpo =
       req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
     const resultado = await guardarEmpleadoNube(req.sesionUsuario!, cuerpo);
+    res.status(resultado.status).json(resultado.body);
+  });
+
+  router.delete('/datos/empleados/:id', requerirSesionExpress, async (req: SolicitudConSesion, res: Response) => {
+    const resultado = await eliminarEmpleadoNube(req.sesionUsuario!, String(req.params.id ?? ''));
     res.status(resultado.status).json(resultado.body);
   });
 
@@ -110,10 +126,34 @@ export function crearRouterDatosNube(): Router {
     res.status(resultado.status).json(resultado.body);
   });
 
+  router.delete('/datos/mensajes/:id', requerirSesionExpress, async (req: SolicitudConSesion, res: Response) => {
+    const resultado = await eliminarMensajeNube(req.sesionUsuario!, String(req.params.id ?? ''));
+    res.status(resultado.status).json(resultado.body);
+  });
+
   router.post('/datos/plantas', requerirSesionExpress, async (req: SolicitudConSesion, res: Response) => {
     const cuerpo =
       req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
     const resultado = await guardarPlantaNube(req.sesionUsuario!, cuerpo);
+    res.status(resultado.status).json(resultado.body);
+  });
+
+  router.delete('/datos/plantas/:id', requerirSesionExpress, async (req: SolicitudConSesion, res: Response) => {
+    const resultado = await eliminarPlantaNube(req.sesionUsuario!, String(req.params.id ?? ''));
+    res.status(resultado.status).json(resultado.body);
+  });
+
+  router.post('/datos/feriados', requerirSesionExpress, async (req: SolicitudConSesion, res: Response) => {
+    const cuerpo =
+      req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+    const resultado = await guardarFeriadosNube(req.sesionUsuario!, cuerpo);
+    res.status(resultado.status).json(resultado.body);
+  });
+
+  router.post('/datos/pagos-efectivo', requerirSesionExpress, async (req: SolicitudConSesion, res: Response) => {
+    const cuerpo =
+      req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+    const resultado = await guardarPagosEfectivoNube(req.sesionUsuario!, cuerpo);
     res.status(resultado.status).json(resultado.body);
   });
 

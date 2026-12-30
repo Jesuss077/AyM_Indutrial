@@ -224,17 +224,18 @@ export const NavegacionLateralTrabajador: React.FC<PropiedadesNavegacionLateralT
             ? 'Menú vertical rápido del administrador'
             : 'Menú vertical rápido del trabajador'
         }
-        className="hidden sm:flex pista-riel-navegacion relative w-14 self-stretch mb-3 shrink-0 superficie-cristal border-r border-b border-white/12 rounded-br-2xl flex-col items-center py-2.5 px-1.5 gap-2 select-none shadow-lg"
+        className="hidden sm:flex pista-riel-navegacion relative w-14 lg:w-[70px] self-stretch mb-3 shrink-0 superficie-cristal border-r border-b border-white/12 rounded-br-2xl flex-col items-center py-2.5 lg:py-3 px-1.5 lg:px-2 select-none shadow-lg"
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0.5 top-2.5 w-1 h-10 flex items-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ transform: `translate3d(0, calc(${indiceActivo} * var(--paso-riel)), 0)` }}
-        >
+        <div className="relative w-full flex flex-col items-center gap-2 lg:gap-2.5">
           <span
-            className={`w-1 h-5 rounded-full transition-colors duration-300 ${COLOR_INDICADOR_RIEL_TRABAJADOR[seccionActiva]}`}
-          />
-        </span>
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-1 lg:-left-1.5 top-0 w-1 h-10 lg:h-[50px] flex items-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ transform: `translate3d(0, calc(${indiceActivo} * var(--paso-riel)), 0)` }}
+          >
+            <span
+              className={`w-1 h-5 lg:h-6 rounded-full transition-colors duration-300 ${COLOR_INDICADOR_RIEL_TRABAJADOR[seccionActiva]}`}
+            />
+          </span>
 
         {elementosVisibles.map((elemento) => {
           const IconoModulo = elemento.Icono;
@@ -248,13 +249,13 @@ export const NavegacionLateralTrabajador: React.FC<PropiedadesNavegacionLateralT
               title={elemento.etiqueta}
               aria-label={elemento.etiqueta}
               aria-current={estaActivo ? 'page' : undefined}
-              className={`relative w-10 h-10 rounded-xl border flex items-center justify-center transition-colors duration-200 cursor-pointer ${
+              className={`relative w-10 h-10 lg:w-[50px] lg:h-[50px] rounded-xl lg:rounded-2xl border flex items-center justify-center transition-colors duration-200 cursor-pointer ${
                 estaActivo
                   ? elemento.clasesRielActivo
                   : `bg-white/[0.05] border-white/10 ${elemento.colorInactivo} hover:border-white/25`
               }`}
             >
-              <IconoModulo className="w-4 h-4" />
+              <IconoModulo className="w-4 h-4 lg:w-5 lg:h-5" />
               {elemento.id === 'registrar' && registroHoyCompletado && (
                 <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border border-slate-900" />
               )}
@@ -309,6 +310,7 @@ export const NavegacionLateralTrabajador: React.FC<PropiedadesNavegacionLateralT
             </motion.button>
           );
         })}
+        </div>
       </aside>
 
       {/* Barra inferior ergonómica Mobile First (< 640px, altura compacta en zona del pulgar) */}
